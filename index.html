@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="小金库">
+    <title>小金库-粉色卡通版</title>
+    <style>
+        :root {
+            --primary: #FF9AAA;
+            --secondary: #A7D9E8;
+            --bg-page: #FFF7F9;
+            --bg-card: #FFFFFF;
+            --bg-input: #FFEFF4;
+            --bg-mask: rgba(0,0,0,0.2);
+            --text-main: #5A4042;
+            --text-sub: #B38A91;
+            --radius: 24px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: calc(90px + env(safe-area-inset-bottom));
+        }
+        .page-header {
+            padding: 24px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-icon {
+            font-size: 36px;
+        }
+        .header-title-group .title {
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .header-title-group .date {
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .header-setting {
+            font-size: 24px;
+            color: var(--text-sub);
+        }
+        .asset-card {
+            margin: 0 16px 24px;
+            background: linear-gradient(135deg, #FFC3D8 0%, #FF9AAA 100%);
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            color: white;
+            box-shadow: 0 12px 28px rgba(255,154,170,0.35);
+        }
+        .asset-card .label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .asset-card .total-amount {
+            font-size: 44px;
+            font-weight: bold;
+            margin: 8px 0 24px;
+        }
+        .asset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .asset-grid .num {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .asset-grid .text {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+        }
+        .content-title {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .add-btn {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 100px;
+            padding: 12px 22px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(255,154,170,0.3);
+        }
+        .add-btn.purple {
+            background: var(--secondary);
+            box-shadow: 0 6px 12px rgba(167,217,232,0.3);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 16px;
+            color: #E0C4C8;
+        }
+        .empty-text {
+            font-size: 17px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+        .empty-link {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .empty-link.purple {
+            color: var(--secondary);
+        }
+        .list-group {
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .item-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .item-amount {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .item-info {
+            font-size: 14px;
+            color: var(--text-sub);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            display: flex;
+            padding: 14px 0 10px;
+            padding-bottom: env(safe-area-inset-bottom);
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+            z-index: 99;
+        }
+        .tab-item {
+            flex: 1;
+            padding: 14px 0 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #CAA9AF;
+        }
+        .tab-item.active {
+            color: var(--primary);
+        }
+        .tab-icon {
+            font-size: 26px;
+        }
+        .tab-text {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .modal-mask {
+            position: fixed;
+            top: 0;left:0;right:0;bottom:0;
+            background: var(--bg-mask);
+            z-index: 999;
+            display: none;
+            align-items: flex-end;
+        }
+        .modal-mask.show { display: flex; }
+        .modal-content {
+            width: 100%;
+            background: white;
+            border-radius: 28px 28px 0 0;
+            padding: 20px 0 40px;
+            padding-bottom: calc(40px + env(safe-area-inset-bottom));
+        }
+        .modal-drag-bar {
+            width: 40px;
+            height: 6px;
+            background: #F2D5DC;
+            border-radius: 3px;
+            margin: 0 auto 24px;
+        }
+        .modal-title {
+            font-size: 28px;
+            font-weight: bold;
+            padding: 0 16px 20px;
+        }
+        .form-tab-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: 0 16px 24px;
+            background: #FFEFF4;
+            border-radius: 16px;
+            padding: 4px;
+        }
+        .form-tab {
+            padding: 12px 0;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            color: #B38A91;
+        }
+        .form-tab.active {
+            background: white;
+            color: var(--primary);
+        }
+        .form-tab.purple.active {
+            color: var(--secondary);
+        }
+        .form-container { padding: 0 16px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label {
+            font-size: 16px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 18px;
+            background: #FFEFF4;
+            border: none;
+            border-radius: 18px;
+            font-size: 17px;
+        }
+        .form-select {
+            width: 100%;
+            padding: 18px;
+            background: #FFEFF4;
+            border: none;
+            border-radius: 18px;
+            font-size: 17px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNiAxMEwxMiAxNkwxOCAxMCIgc3Ryb2tlPSIjQjM4QTkxIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+        .save-btn {
+            width: calc(100% - 32px);
+            margin: 30px 16px 0;
+            padding: 20px 0;
+            border-radius: 20px;
+            font-size: 19px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            background: var(--primary);
+            box-shadow: 0 8px 20px rgba(255,154,170,0.3);
+        }
+        .save-btn.purple {
+            background: var(--secondary);
+            box-shadow: 0 8px 20px rgba(167,217,232,0.3);
+        }
+        .page-container { display: none; }
+        .page-container.active { display: block; }
+    </style>
+</head>
+<body>
+<div class="page-header">
+    <div class="header-left">
+        <div class="header-icon">🐷</div>
+        <div class="header-title-group">
+            <div class="title">小金库</div>
+            <div class="date" id="currentDate"></div>
+        </div>
+    </div>
+    <div class="header-setting">✨</div>
+</div>
+
+<div class="page-container active" id="page-home">
+    <div class="asset-card">
+        <div class="label">总资产（本金+收益）</div>
+        <div class="total-amount" id="totalAsset">¥ 0.00</div>
+        <div class="asset-grid">
+            <div>
+                <div class="num" id="totalPrincipal">¥ 0.00</div>
+                <div class="text">总本金</div>
+            </div>
+            <div>
+                <div class="num" id="totalProfit">¥ 0.00</div>
+                <div class="text">总收益</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-header">
+        <h2 class="content-title">快到期啦</h2>
+    </div>
+    <div id="expireList">
+        <div class="empty-state">
+            <div class="empty-icon">🌸</div>
+            <div class="empty-text">暂时没有快到期的存款</div>
+        </div>
+    </div>
+</div>
+
+<div class="page-container" id="page-deposit">
+    <div class="content-header">
+        <h1 class="content-title">定期存款</h1>
+        <button class="add-btn" onclick="openModal('deposit')">＋新增</button>
+    </div>
+    <div id="depositList">
+        <div class="empty-state">
+            <div class="empty-icon">🏦</div>
+            <div class="empty-text">还没有存款哦</div>
+            <a href="javascript:openModal('deposit')" class="empty-link">去存一笔</a>
+        </div>
+    </div>
+</div>
+
+<div class="page-container" id="page-finance">
+    <div class="content-header">
+        <h1 class="content-title">理财投资</h1>
+        <button class="add-btn purple" onclick="openModal('finance')">＋新增</button>
+    </div>
+    <div id="financeList">
+        <div class="empty-state">
+            <div class="empty-icon">🐳</div>
+            <div class="empty-text">还没有理财产品</div>
+            <a href="javascript:openModal('finance')" class="empty-link purple">去买一个</a>
+        </div>
+    </div>
+</div>
+
+<div class="tab-bar">
+    <div class="tab-item active" data-page="home"><div class="tab-icon">🏠</div><div class="tab-text">首页</div></div>
+    <div class="tab-item" data-page="deposit"><div class="tab-icon">💰</div><div class="tab-text">存款</div></div>
+    <div class="tab-item" data-page="finance"><div class="tab-icon">📈</div><div class="tab-text">理财</div></div>
+</div>
+
+<div class="modal-mask" id="modal">
+    <div class="modal-content">
+        <div class="modal-drag-bar"></div>
+        <h2 class="modal-title">新增小金库</h2>
+        <div class="form-tab-group">
+            <div class="form-tab active" data-type="deposit">定期存款</div>
+            <div class="form-tab" data-type="finance">理财产品</div>
+        </div>
+        <form id="dataForm" onsubmit="submitForm(event)">
+            <input type="hidden" id="formType" value="deposit">
+            <input type="hidden" id="editId">
+            <div class="form-panel active" id="depositPanel">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">名称</label>
+                        <input type="text" class="form-input" id="depositName" placeholder="比如：工行定期" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">金额（元）</label>
+                        <input type="number" class="form-input" id="depositAmount" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">年利率（%）</label>
+                        <input type="number" class="form-input" id="depositRate" value="2.5" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">开始日期</label>
+                        <input type="date" class="form-input" id="depositStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">期限（月）</label>
+                        <input type="number" class="form-input" id="depositTerm" value="12" min="1" required>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">保存</button>
+            </div>
+            <div class="form-panel" id="financePanel">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">名称</label>
+                        <input type="text" class="form-input" id="financeName" placeholder="比如：易方达" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">投入金额</label>
+                        <input type="number" class="form-input" id="financeAmount" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">当前价值</label>
+                        <input type="number" class="form-input" id="financeCurrentValue" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">类型</label>
+                        <select class="form-select" id="financeType" required>
+                            <option value="基金">基金</option>
+                            <option value="股票">股票</option>
+                            <option value="债券">债券</option>
+                            <option value="保险理财">保险理财</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn purple">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+let depositList = [], financeList = [];
+const STORAGE_DEPOSIT = 'xiaojinku_deposit';
+const STORAGE_FINANCE = 'xiaojinku_finance';
+
+window.onload = () => {
+    initDate();
+    loadData();
+    bindTabEvent();
+    bindFormTabEvent();
+    renderAllPages();
+    document.getElementById('depositStartDate').valueAsDate = new Date();
+};
+
+function initDate() {
+    const weekArr = ['日','一','二','三','四','五','六'];
+    const now = new Date();
+    document.getElementById('currentDate').textContent = 
+        `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 星期${weekArr[now.getDay()]}`;
+}
+
+function loadData() {
+    const depData = localStorage.getItem(STORAGE_DEPOSIT);
+    const finData = localStorage.getItem(STORAGE_FINANCE);
+    if (depData) depositList = JSON.parse(depData);
+    if (finData) financeList = JSON.parse(finData);
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_DEPOSIT, JSON.stringify(depositList));
+    localStorage.setItem(STORAGE_FINANCE, JSON.stringify(financeList));
+}
+
+function bindTabEvent() {
+    document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab-item').forEach(i => i.classList.remove('active'));
+            tab.classList.add('active');
+            const pageId = tab.dataset.page;
+            document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+        });
+    });
+}
+
+function bindFormTabEvent() {
+    const tabs = document.querySelectorAll('.form-tab');
+    const panels = document.querySelectorAll('.form-panel');
+    const saveBtn = document.querySelector('.save-btn');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const type = tab.dataset.type;
+            tabs.forEach(t => t.classList.remove('active', 'purple'));
+            tab.classList.add('active');
+            panels.forEach(p => p.classList.remove('active'));
+            document.getElementById(`${type}Panel`).classList.add('active');
+            document.getElementById('formType').value = type;
+            saveBtn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
+            tab.classList.add(type === 'deposit' ? 'blue' : 'purple');
+        });
+    });
+}
+
+function openModal(type) {
+    const modal = document.getElementById('modal');
+    const tabs = document.querySelectorAll('.form-tab');
+    const panels = document.querySelectorAll('.form-panel');
+    const saveBtn = document.querySelector('.save-btn');
+    document.getElementById('dataForm').reset();
+    document.getElementById('depositStartDate').valueAsDate = new Date();
+    tabs.forEach(t => {
+        t.classList.remove('active', 'purple');
+        if(t.dataset.type === type) t.classList.add('active');
+    });
+    panels.forEach(p => p.classList.remove('active'));
+    document.getElementById(`${type}Panel`).classList.add('active');
+    document.getElementById('formType').value = type;
+    saveBtn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    const modal = document.getElementById('modal');
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('editId').value = '';
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+    if(e.target === document.getElementById('modal')) closeModal();
+});
+
+function submitForm(e) {
+    e.preventDefault();
+    const type = document.getElementById('formType').value;
+    const editId = document.getElementById('editId').value;
+    if(type === 'deposit') {
+        const principal = parseFloat(document.getElementById('depositAmount').value);
+        const rate = parseFloat(document.getElementById('depositRate').value);
+        const startDate = document.getElementById('depositStartDate').value;
+        const term = parseInt(document.getElementById('depositTerm').value);
+        const endDate = new Date(startDate);
+        endDate.setMonth(endDate.getMonth() + term);
+        const endStr = endDate.toISOString().split('T')[0];
+        const days = (endDate - new Date(startDate)) / 86400000;
+        const interest = parseFloat((principal * rate / 100 * days / 365).toFixed(2));
+        const item = {
+            id: editId || Date.now().toString(),
+            name: document.getElementById('depositName').value,
+            principal, rate, start: startDate, term, end: endStr, interest
+        };
+        if(editId) {
+            depositList.splice(depositList.findIndex(i => i.id === editId), 1, item);
+        } else {
+            depositList.unshift(item);
+        }
+    } else {
+        const principal = parseFloat(document.getElementById('financeAmount').value);
+        const currentValue = parseFloat(document.getElementById('financeCurrentValue').value);
+        const item = {
+            id: editId || Date.now().toString(),
+            name: document.getElementById('financeName').value,
+            principal, currentValue,
+            type: document.getElementById('financeType').value,
+            profit: parseFloat((currentValue - principal).toFixed(2))
+        };
+        if(editId) {
+            financeList.splice(financeList.findIndex(i => i.id === editId), 1, item);
+        } else {
+            financeList.unshift(item);
+        }
+    }
+    saveData();
+    renderAllPages();
+    closeModal();
+}
+
+function formatMoney(num) {
+    return '¥ ' + parseFloat(num || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function getRemainDays(endDateStr) {
+    const end = new Date(endDateStr);
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.ceil((end - now) / 86400000);
+}
+
+function renderAllPages() {
+    renderHomePage();
+    renderDepositPage();
+    renderFinancePage();
+}
+
+function renderHomePage() {
+    let totalPrincipal = 0, totalProfit = 0;
+    depositList.forEach(item => {
+        totalPrincipal += item.principal;
+        totalProfit += item.interest;
+    });
+    financeList.forEach(item => {
+        totalPrincipal += item.principal;
+        totalProfit += item.profit;
+    });
+    document.getElementById('totalAsset').textContent = formatMoney(totalPrincipal + totalProfit);
+    document.getElementById('totalPrincipal').textContent = formatMoney(totalPrincipal);
+    document.getElementById('totalProfit').textContent = formatMoney(totalProfit);
+
+    const expireList = depositList.filter(item => {
+        const remain = getRemainDays(item.end);
+        return remain >= 0 && remain <= 30;
+    });
+    const expireContainer = document.getElementById('expireList');
+    if(expireList.length > 0) {
+        expireContainer.innerHTML = `<div class="list-group">${expireList.map(item => `
+        <div class="item-card">
+            <div class="item-row">
+                <div class="item-name">${item.name}</div>
+                <div class="item-amount">${formatMoney(item.principal + item.interest)}</div>
+            </div>
+            <div class="item-info">
+                <span>到期日：${item.end}</span>
+                <span>剩余${getRemainDays(item.end)}天</span>
+                <span>年化${item.rate}%</span>
+            </div>
+        </div>`).join('')}</div>`;
+    } else {
+        expireContainer.innerHTML = `<div class="empty-state">
+            <div class="empty-icon">🌸</div>
+            <div class="empty-text">暂时没有快到期的存款</div>
+        </div>`;
+    }
+}
+
+function renderDepositPage() {
+    const container = document.getElementById('depositList');
+    if(depositList.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+            <div class="empty-icon">🏦</div>
+            <div class="empty-text">还没有存款哦</div>
+            <a href="javascript:openModal('deposit')" class="empty-link">去存一笔</a>
+        </div>`;
+        return;
+    }
+    container.innerHTML = `<div class="list-group">${depositList.map(item => {
+        const remainDays = getRemainDays(item.end);
+        return `<div class="item-card">
+            <div class="item-row">
+                <div class="item-name">${item.name}</div>
+                <div class="item-amount">${formatMoney(item.principal + item.interest)}</div>
+            </div>
+            <div class="item-info">
+                <span>本金：${formatMoney(item.principal)}</span>
+                <span>年化${item.rate}%</span>
+                <span>期限${item.term}个月</span>
+            </div>
+            <div class="item-info">
+                <span>起息：${item.start}</span>
+                <span>到期：${item.end}</span>
+                <span>${remainDays < 0 ? '已到期' : `剩余${remainDays}天`}</span>
+            </div>
+        </div>`;
+    }).join('')}</div>`;
+}
+
+function renderFinancePage() {
+    const container = document.getElementById('financeList');
+    if(financeList.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+            <div class="empty-icon">🐳</div>
+            <div class="empty-text">还没有理财产品</div>
+            <a href="javascript:openModal('finance')" class="empty-link purple">去买一个</a>
+        </div>`;
+        return;
+    }
+    container.innerHTML = `<div class="list-group">${financeList.map(item => {
+        const profitRate = ((item.profit / item.principal) * 100).toFixed(2);
+        return `<div class="item-card">
+            <div class="item-row">
+                <div class="item-name">${item.name}（${item.type}）</div>
+                <div class="item-amount" style="color: ${item.profit >= 0 ? '#F53F3F' : '#00B42A'}">
+                    ${item.profit >= 0 ? '+' : ''}${formatMoney(item.profit)}
+                </div>
+            </div>
+            <div class="item-info">
+                <span>本金：${formatMoney(item.principal)}</span>
+                <span>当前价值：${formatMoney(item.currentValue)}</span>
+            </div>
+            <div class="item-info">
+                <span>收益率：${profitRate >= 0 ? '+' : ''}${profitRate}%</span>
+            </div>
+        </div>`;
+    }).join('')}</div>`;
+}
+</script>
+</body>
+</html>
