@@ -292,6 +292,8 @@
             border: none;
             background: var(--primary);
             box-shadow: 0 8px 20px rgba(255,154,170,0.3);
+            -webkit-appearance: none;
+            appearance: none;
         }
         .save-btn.purple {
             background: var(--secondary);
@@ -382,7 +384,7 @@
             <div class="form-tab active" data-type="deposit">定期存款</div>
             <div class="form-tab" data-type="finance">理财产品</div>
         </div>
-        <form id="dataForm" onsubmit="submitForm(event)">
+        <div id="dataForm">
             <input type="hidden" id="formType" value="deposit">
             <input type="hidden" id="editId">
             <div class="form-panel active" id="depositPanel">
@@ -408,7 +410,7 @@
                         <input type="number" class="form-input" id="depositTerm" value="12" min="1" required>
                     </div>
                 </div>
-                <button type="submit" class="save-btn">保存</button>
+                <button type="button" class="save-btn" onclick="submitForm()">保存</button>
             </div>
             <div class="form-panel" id="financePanel">
                 <div class="form-container">
@@ -435,9 +437,9 @@
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="save-btn purple">保存</button>
+                <button type="button" class="save-btn purple" onclick="submitForm()">保存</button>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 
@@ -489,7 +491,7 @@ function bindTabEvent() {
 function bindFormTabEvent() {
     const tabs = document.querySelectorAll('.form-tab');
     const panels = document.querySelectorAll('.form-panel');
-    const saveBtn = document.querySelector('.save-btn');
+    const saveBtn = document.querySelectorAll('.save-btn');
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const type = tab.dataset.type;
@@ -498,8 +500,10 @@ function bindFormTabEvent() {
             panels.forEach(p => p.classList.remove('active'));
             document.getElementById(`${type}Panel`).classList.add('active');
             document.getElementById('formType').value = type;
-            saveBtn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
-            tab.classList.add(type === 'deposit' ? 'blue' : 'purple');
+            saveBtn.forEach(btn => {
+                btn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
+            });
+            tab.classList.add(type === 'deposit' ? '' : 'purple');
         });
     });
 }
@@ -508,7 +512,7 @@ function openModal(type) {
     const modal = document.getElementById('modal');
     const tabs = document.querySelectorAll('.form-tab');
     const panels = document.querySelectorAll('.form-panel');
-    const saveBtn = document.querySelector('.save-btn');
+    const saveBtn = document.querySelectorAll('.save-btn');
     document.getElementById('dataForm').reset();
     document.getElementById('depositStartDate').valueAsDate = new Date();
     tabs.forEach(t => {
@@ -518,7 +522,9 @@ function openModal(type) {
     panels.forEach(p => p.classList.remove('active'));
     document.getElementById(`${type}Panel`).classList.add('active');
     document.getElementById('formType').value = type;
-    saveBtn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
+    saveBtn.forEach(btn => {
+        btn.className = type === 'deposit' ? 'save-btn' : 'save-btn purple';
+    });
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
 }
@@ -534,15 +540,22 @@ document.getElementById('modal').addEventListener('click', e => {
     if(e.target === document.getElementById('modal')) closeModal();
 });
 
-function submitForm(e) {
-    e.preventDefault();
+function submitForm() {
     const type = document.getElementById('formType').value;
     const editId = document.getElementById('editId').value;
+    
     if(type === 'deposit') {
+        const name = document.getElementById('depositName').value;
         const principal = parseFloat(document.getElementById('depositAmount').value);
         const rate = parseFloat(document.getElementById('depositRate').value);
         const startDate = document.getElementById('depositStartDate').value;
         const term = parseInt(document.getElementById('depositTerm').value);
+        
+        if(!name || isNaN(principal) || isNaN(rate) || !startDate || isNaN(term)) {
+            alert('请填写完整信息');
+            return;
+        }
+        
         const endDate = new Date(startDate);
         endDate.setMonth(endDate.getMonth() + term);
         const endStr = endDate.toISOString().split('T')[0];
@@ -550,8 +563,7 @@ function submitForm(e) {
         const interest = parseFloat((principal * rate / 100 * days / 365).toFixed(2));
         const item = {
             id: editId || Date.now().toString(),
-            name: document.getElementById('depositName').value,
-            principal, rate, start: startDate, term, end: endStr, interest
+            name, principal, rate, start: startDate, term, end: endStr, interest
         };
         if(editId) {
             depositList.splice(depositList.findIndex(i => i.id === editId), 1, item);
@@ -559,13 +571,20 @@ function submitForm(e) {
             depositList.unshift(item);
         }
     } else {
+        const name = document.getElementById('financeName').value;
         const principal = parseFloat(document.getElementById('financeAmount').value);
         const currentValue = parseFloat(document.getElementById('financeCurrentValue').value);
+        const typeVal = document.getElementById('financeType').value;
+        
+        if(!name || isNaN(principal) || isNaN(currentValue)) {
+            alert('请填写完整信息');
+            return;
+        }
+        
         const item = {
             id: editId || Date.now().toString(),
-            name: document.getElementById('financeName').value,
-            principal, currentValue,
-            type: document.getElementById('financeType').value,
+            name, principal, currentValue,
+            type: typeVal,
             profit: parseFloat((currentValue - principal).toFixed(2))
         };
         if(editId) {
@@ -574,6 +593,7 @@ function submitForm(e) {
             financeList.unshift(item);
         }
     }
+    
     saveData();
     renderAllPages();
     closeModal();
