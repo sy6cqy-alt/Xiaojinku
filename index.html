@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="小金库">
-<title>小金库</title>
+<title>小金库 v4</title>
 <style>
 :root {
-  --bg: #0F0F13;
-  --bg2: #17171E;
-  --bg3: #1F1F28;
-  --border: rgba(255,255,255,.07);
-  --text: #F0F0F5;
-  --sub: rgba(240,240,245,.45);
-  --accent-s: #3DFFA0;   /* 活期 绿 */
-  --accent-d: #FF9F5A;   /* 定期 橙 */
-  --accent-f: #9B7FFF;   /* 理财 紫 */
-  --accent-home: #F0F0F5;
+  /* 浅白主题核心色 */
+  --bg: #F8F9FA;          /* 页面背景：极浅灰 */
+  --bg-card: #FFFFFF;     /* 卡片背景：纯白 */
+  --bg-input: #F8F9FA;    /* 输入框背景 */
+  --bg-tab: #FFFFFF;     /* 底部栏背景 */
+  --border: rgba(0,0,0,.08);
+  --border-strong: rgba(0,0,0,.12);
+  --text: #1A1A1A;        /* 主文字：深灰黑 */
+  --text-sub: #6E7681;    /* 次要文字：中灰 */
+  --text-placeholder: #ADB5BD;
+  --accent-s: #34D399;   /* 活期 绿（更柔和） */
+  --accent-d: #FB923C;   /* 定期 橙（更柔和） */
+  --accent-f: #8B5CF6;   /* 理财 紫（更柔和） */
+  --accent-home: #1A1A1A;
   --safe-top: env(safe-area-inset-top);
   --safe-bot: env(safe-area-inset-bottom);
   --r: 20px;
+  --shadow: 0 2px 12px rgba(0,0,0,.06);
+  --shadow-strong: 0 4px 20px rgba(0,0,0,.08);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;
   font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','SF Pro Display',sans-serif;}
@@ -37,61 +42,61 @@ body{background:var(--bg);color:var(--text);min-height:100vh;
 HEADER
 ══════════════════════════════ */
 .header{padding:28px 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;}
-.header-meta{font-size:13px;color:var(–sub);margin-bottom:4px;letter-spacing:.5px;}
+.header-meta{font-size:13px;color:var(--text-sub);margin-bottom:4px;letter-spacing:.5px;}
 .header-title{font-size:28px;font-weight:800;letter-spacing:-.5px;}
-.header-btn{width:44px;height:44px;border-radius:14px;background:var(–bg3);
-border:1px solid var(–border);display:flex;align-items:center;justify-content:center;
-font-size:20px;cursor:pointer;transition:all .2s;}
-.header-btn:hover{background:var(–bg2);transform:scale(1.08);}
+.header-btn{width:44px;height:44px;border-radius:14px;background:var(--bg-card);
+border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+font-size:20px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);}
+.header-btn:hover{background:var(--bg);transform:scale(1.08);}
 .header-btn:active{transform:scale(.94);}
 
 /* ══════════════════════════════
 HERO CARD (首页总资产)
 ══════════════════════════════ */
 .hero{margin:0 16px 20px;
-background:linear-gradient(135deg,#1C1C28 0%,#23233A 100%);
-border:1px solid rgba(255,255,255,.1);
+background:linear-gradient(135deg,#F1F5F9 0%,#E2E8F0 100%);
+border:1px solid var(--border);
 border-radius:28px;padding:28px;
-color:#F0F0F5;position:relative;overflow:hidden;}
-.hero::before{content:’’;position:absolute;top:-50px;right:-50px;width:180px;height:180px;
-border-radius:50%;background:rgba(155,127,255,.1);}
-.hero::after{content:’’;position:absolute;bottom:-60px;left:-20px;width:200px;height:200px;
-border-radius:50%;background:rgba(61,255,160,.06);}
-.hero-label{font-size:11px;font-weight:700;color:rgba(240,240,245,.4);letter-spacing:1.5px;text-transform:uppercase;}
-.hero-amount{font-size:48px;font-weight:900;letter-spacing:-2px;margin:8px 0 28px;line-height:1;color:#F0F0F5;}
+color:var(--text);position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;
+border-radius:50%;background:rgba(139,92,246,.06);}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-20px;width:200px;height:200px;
+border-radius:50%;background:rgba(52,211,153,.06);}
+.hero-label{font-size:11px;font-weight:700;color:var(--text-sub);letter-spacing:1.5px;text-transform:uppercase;}
+.hero-amount{font-size:48px;font-weight:900;letter-spacing:-2px;margin:8px 0 28px;line-height:1;color:var(--text);}
 .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
-.hero-stat{border-left:1px solid rgba(255,255,255,.08);padding:0 0 0 14px;}
+.hero-stat{border-left:1px solid var(--border);padding:0 0 0 14px;}
 .hero-stat:first-child{border-left:none;padding-left:0;}
-.hero-stat-val{font-size:15px;font-weight:700;margin-bottom:3px;color:#F0F0F5;}
-.hero-stat-label{font-size:11px;color:rgba(240,240,245,.4);font-weight:600;}
+.hero-stat-val{font-size:15px;font-weight:700;margin-bottom:3px;color:var(--text);}
+.hero-stat-label{font-size:11px;color:var(--text-sub);font-weight:600;}
 
 /* ══════════════════════════════
 SECTION HEADER
 ══════════════════════════════ */
 .section-hd{display:flex;justify-content:space-between;align-items:center;
 padding:8px 24px 14px;}
-.section-title{font-size:13px;font-weight:700;color:var(–sub);letter-spacing:1px;text-transform:uppercase;}
+.section-title{font-size:13px;font-weight:700;color:var(--text-sub);letter-spacing:1px;text-transform:uppercase;}
 .add-fab{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;
 border:none;font-size:13px;font-weight:700;cursor:pointer;
 transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s;
--webkit-appearance:none;}
+-webkit-appearance:none;box-shadow:var(--shadow);}
 .add-fab:hover{transform:scale(1.07);}
 .add-fab:active{transform:scale(.93);}
-.add-fab.s{background:var(–accent-s);color:#0F2A1E;box-shadow:0 6px 20px rgba(61,255,160,.3);}
-.add-fab.s:hover{box-shadow:0 10px 28px rgba(61,255,160,.45);}
-.add-fab.d{background:var(–accent-d);color:#2A1600;box-shadow:0 6px 20px rgba(255,159,90,.3);}
-.add-fab.d:hover{box-shadow:0 10px 28px rgba(255,159,90,.45);}
-.add-fab.f{background:var(–accent-f);color:#fff;box-shadow:0 6px 20px rgba(155,127,255,.3);}
-.add-fab.f:hover{box-shadow:0 10px 28px rgba(155,127,255,.45);}
+.add-fab.s{background:var(--accent-s);color:#FFFFFF;box-shadow:0 6px 20px rgba(52,211,153,.25);}
+.add-fab.s:hover{box-shadow:0 10px 28px rgba(52,211,153,.35);}
+.add-fab.d{background:var(--accent-d);color:#FFFFFF;box-shadow:0 6px 20px rgba(251,146,60,.25);}
+.add-fab.d:hover{box-shadow:0 10px 28px rgba(251,146,60,.35);}
+.add-fab.f{background:var(--accent-f);color:#FFFFFF;box-shadow:0 6px 20px rgba(139,92,246,.25);}
+.add-fab.f:hover{box-shadow:0 10px 28px rgba(139,92,246,.35);}
 
 /* ══════════════════════════════
 CARDS
 ══════════════════════════════ */
 .card-list{padding:0 16px;display:flex;flex-direction:column;gap:12px;}
-.card{background:var(–bg2);border:1px solid var(–border);border-radius:var(–r);
-padding:20px;cursor:default;
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
+padding:20px;cursor:default;box-shadow:var(--shadow);
 transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,border-color .2s;}
-.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3);border-color:rgba(255,255,255,.12);}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong);border-color:var(--border-strong);}
 .card:active{transform:translateY(0) scale(.99);}
 
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
@@ -100,12 +105,12 @@ transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,border-colo
 
 .card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
 .tag{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;
-background:var(–bg3);color:var(–sub);}
-.tag.accent-s{background:rgba(61,255,160,.12);color:var(–accent-s);}
-.tag.accent-d{background:rgba(255,159,90,.12);color:var(–accent-d);}
-.tag.accent-f{background:rgba(155,127,255,.12);color:var(–accent-f);}
-.tag.warn{background:rgba(255,200,60,.12);color:#FFC83C;}
-.tag.over{background:rgba(255,80,80,.12);color:#FF5050;}
+background:var(--bg-input);color:var(--text-sub);}
+.tag.accent-s{background:rgba(52,211,153,.12);color:var(--accent-s);}
+.tag.accent-d{background:rgba(251,146,60,.12);color:var(--accent-d);}
+.tag.accent-f{background:rgba(139,92,246,.12);color:var(--accent-f);}
+.tag.warn{background:rgba(255,184,28,.12);color:#F59E0B;}
+.tag.over{background:rgba(239,68,68,.12);color:#EF4444;}
 
 .card-actions{display:flex;gap:8px;justify-content:flex-end;}
 .act-btn{padding:7px 16px;border-radius:10px;font-size:12px;font-weight:700;
@@ -113,55 +118,55 @@ border:none;cursor:pointer;-webkit-appearance:none;
 transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
 .act-btn:hover{transform:scale(1.1);filter:brightness(1.1);}
 .act-btn:active{transform:scale(.92);}
-.act-btn.edit-s{background:rgba(61,255,160,.15);color:var(–accent-s);}
-.act-btn.edit-d{background:rgba(255,159,90,.15);color:var(–accent-d);}
-.act-btn.edit-f{background:rgba(155,127,255,.15);color:var(–accent-f);}
-.act-btn.del{background:rgba(255,80,80,.12);color:#FF5050;}
+.act-btn.edit-s{background:rgba(52,211,153,.15);color:var(--accent-s);}
+.act-btn.edit-d{background:rgba(251,146,60,.15);color:var(--accent-d);}
+.act-btn.edit-f{background:rgba(139,92,246,.15);color:var(--accent-f);}
+.act-btn.del{background:rgba(239,68,68,.12);color:#EF4444;}
 
 /* ══════════════════════════════
 EMPTY STATE
 ══════════════════════════════ */
 .empty{text-align:center;padding:60px 24px;}
 .empty-icon{font-size:56px;margin-bottom:14px;opacity:.6;}
-.empty-text{font-size:15px;color:var(–sub);margin-bottom:20px;}
+.empty-text{font-size:15px;color:var(--text-sub);margin-bottom:20px;}
 .empty-cta{display:inline-block;padding:12px 24px;border-radius:50px;font-size:14px;
 font-weight:700;cursor:pointer;border:none;-webkit-appearance:none;
-transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;}
+transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;box-shadow:var(--shadow);}
 .empty-cta:hover{transform:scale(1.06);}
 .empty-cta:active{transform:scale(.94);}
-.empty-cta.s{background:var(–accent-s);color:#0F2A1E;box-shadow:0 6px 20px rgba(61,255,160,.3);}
-.empty-cta.d{background:var(–accent-d);color:#2A1600;box-shadow:0 6px 20px rgba(255,159,90,.3);}
-.empty-cta.f{background:var(–accent-f);color:#fff;box-shadow:0 6px 20px rgba(155,127,255,.3);}
+.empty-cta.s{background:var(--accent-s);color:#FFFFFF;box-shadow:0 6px 20px rgba(52,211,153,.25);}
+.empty-cta.d{background:var(--accent-d);color:#FFFFFF;box-shadow:0 6px 20px rgba(251,146,60,.25);}
+.empty-cta.f{background:var(--accent-f);color:#FFFFFF;box-shadow:0 6px 20px rgba(139,92,246,.25);}
 
 /* ══════════════════════════════
 EXPIRE STRIP (首页到期提醒)
 ══════════════════════════════ */
-.expire-strip{margin:0 16px 8px;background:rgba(255,200,60,.08);border:1px solid rgba(255,200,60,.2);
-border-radius:var(–r);padding:16px 20px;}
-.expire-strip-title{font-size:11px;font-weight:700;color:#FFC83C;letter-spacing:1px;
+.expire-strip{margin:0 16px 8px;background:rgba(255,184,28,.08);border:1px solid rgba(255,184,28,.2);
+border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);}
+.expire-strip-title{font-size:11px;font-weight:700;color:#F59E0B;letter-spacing:1px;
 text-transform:uppercase;margin-bottom:12px;}
 .expire-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
-border-top:1px solid rgba(255,200,60,.1);}
+border-top:1px solid rgba(255,184,28,.1);}
 .expire-item:first-of-type{border-top:none;padding-top:0;}
 .expire-name{font-size:14px;font-weight:600;}
-.expire-meta{font-size:12px;color:var(–sub);margin-top:2px;}
+.expire-meta{font-size:12px;color:var(--text-sub);margin-top:2px;}
 .expire-val{text-align:right;}
 .expire-amt{font-size:15px;font-weight:700;}
-.expire-days{font-size:12px;color:#FFC83C;margin-top:2px;font-weight:600;}
+.expire-days{font-size:12px;color:#F59E0B;margin-top:2px;font-weight:600;}
 
 /* ══════════════════════════════
 TAB BAR
 ══════════════════════════════ */
 .tabbar{position:fixed;bottom:0;left:0;right:0;
-background:rgba(15,15,19,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-border-top:1px solid var(–border);
-display:flex;padding-bottom:var(–safe-bot);z-index:99;}
+background:var(--bg-tab);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border-top:1px solid var(--border);
+display:flex;padding-bottom:var(--safe-bot);z-index:99;box-shadow:0 -2px 12px rgba(0,0,0,.05);}
 .tab{flex:1;padding:12px 0 10px;display:flex;flex-direction:column;align-items:center;
-gap:4px;cursor:pointer;color:var(–sub);
+gap:4px;cursor:pointer;color:var(--text-sub);
 transition:color .2s,transform .2s cubic-bezier(.34,1.56,.64,1);}
 .tab:hover{transform:translateY(-2px);}
 .tab:active{transform:scale(.9);}
-.tab.active{color:var(–text);}
+.tab.active{color:var(--text);}
 .tab-icon{font-size:22px;line-height:1;}
 .tab-dot{width:4px;height:4px;border-radius:2px;background:currentColor;
 opacity:0;transition:opacity .2s,width .2s;}
@@ -169,142 +174,139 @@ opacity:0;transition:opacity .2s,width .2s;}
 .tab-label{font-size:10px;font-weight:700;letter-spacing:.5px;}
 
 /* 活期/定期/理财 tab accent */
-.tab[data-page=“saving”].active{color:var(–accent-s);}
-.tab[data-page=“deposit”].active{color:var(–accent-d);}
-.tab[data-page=“finance”].active{color:var(–accent-f);}
+.tab[data-page="saving"].active{color:var(--accent-s);}
+.tab[data-page="deposit"].active{color:var(--accent-d);}
+.tab[data-page="finance"].active{color:var(--accent-f);}
 
 /* ══════════════════════════════
 MODAL SHEET
 ══════════════════════════════ */
-.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;
+.sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;
 display:none;align-items:flex-end;
 backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
 .sheet-mask.show{display:flex;}
-.sheet{width:100%;background:var(–bg2);border-radius:28px 28px 0 0;
+.sheet{width:100%;background:var(--bg-card);border-radius:28px 28px 0 0;
 padding:0 0 0;
-padding-bottom:calc(32px + var(–safe-bot));
+padding-bottom:calc(32px + var(--safe-bot));
 max-height:92vh;overflow-y:scroll;
--webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
-.sheet-handle{width:36px;height:4px;background:var(–border);border-radius:2px;
+-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 -4px 20px rgba(0,0,0,.1);}
+.sheet-handle{width:36px;height:4px;background:var(--border-strong);border-radius:2px;
 margin:14px auto 0;}
 .sheet-header{padding:20px 24px 16px;display:flex;justify-content:space-between;align-items:center;}
 .sheet-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
-.sheet-close{width:32px;height:32px;border-radius:10px;background:var(–bg3);
-border:none;color:var(–sub);font-size:18px;cursor:pointer;
+.sheet-close{width:32px;height:32px;border-radius:10px;background:var(--bg-input);
+border:none;color:var(--text-sub);font-size:18px;cursor:pointer;
 display:flex;align-items:center;justify-content:center;
 transition:transform .18s,background .15s;}
-.sheet-close:hover{background:var(–bg);transform:scale(1.1);}
+.sheet-close:hover{background:var(--bg);transform:scale(1.1);}
 .sheet-close:active{transform:scale(.9);}
 
 /* ── form tab pills ── */
 .ftab-group{display:flex;gap:8px;padding:0 24px 20px;overflow-x:auto;scrollbar-width:none;}
 .ftab-group::-webkit-scrollbar{display:none;}
 .ftab{padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;
-border:1.5px solid var(–border);color:var(–sub);white-space:nowrap;cursor:pointer;
+border:1.5px solid var(--border);color:var(--text-sub);white-space:nowrap;cursor:pointer;
 transition:all .2s;background:transparent;}
-.ftab:hover{border-color:rgba(255,255,255,.2);color:var(–text);}
+.ftab:hover{border-color:var(--border-strong);color:var(--text);}
 .ftab:active{transform:scale(.95);}
-.ftab.active-s{background:rgba(61,255,160,.15);border-color:var(–accent-s);color:var(–accent-s);}
-.ftab.active-d{background:rgba(255,159,90,.15);border-color:var(–accent-d);color:var(–accent-d);}
-.ftab.active-f{background:rgba(155,127,255,.15);border-color:var(–accent-f);color:var(–accent-f);}
+.ftab.active-s{background:rgba(52,211,153,.15);border-color:var(--accent-s);color:var(--accent-s);}
+.ftab.active-d{background:rgba(251,146,60,.15);border-color:var(--accent-d);color:var(--accent-d);}
+.ftab.active-f{background:rgba(139,92,246,.15);border-color:var(--accent-f);color:var(--accent-f);}
 
 /* ── form fields ── */
 .form-panel{display:none;padding:0 24px;}
 .form-panel.active{display:block;}
 .fg{margin-bottom:18px;}
-.fg label{display:block;font-size:12px;font-weight:700;color:var(–sub);
+.fg label{display:block;font-size:12px;font-weight:700;color:var(--text-sub);
 letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;}
-.fi,.fs{width:100%;padding:16px 18px;background:var(–bg3);border:1.5px solid var(–border);
-border-radius:14px;font-size:16px;color:var(–text);outline:none;
+.fi,.fs{width:100%;padding:16px 18px;background:var(--bg-input);border:1.5px solid var(--border);
+border-radius:14px;font-size:16px;color:var(--text);outline:none;
 -webkit-appearance:none;appearance:none;
 transition:border-color .2s,box-shadow .2s;}
-.fi:focus,.fs:focus{border-color:rgba(255,255,255,.25);box-shadow:0 0 0 3px rgba(255,255,255,.06);}
-.fi::placeholder{color:var(–sub);}
-.fi.focus-s:focus{border-color:var(–accent-s);box-shadow:0 0 0 3px rgba(61,255,160,.1);}
-.fi.focus-d:focus{border-color:var(–accent-d);box-shadow:0 0 0 3px rgba(255,159,90,.1);}
-.fi.focus-f:focus{border-color:var(–accent-f);box-shadow:0 0 0 3px rgba(155,127,255,.1);}
+.fi:focus,.fs:focus{border-color:var(--border-strong);box-shadow:0 0 0 3px rgba(0,0,0,.04);}
+.fi::placeholder{color:var(--text-placeholder);}
+.fi.focus-s:focus{border-color:var(--accent-s);box-shadow:0 0 0 3px rgba(52,211,153,.1);}
+.fi.focus-d:focus{border-color:var(--accent-d);box-shadow:0 0 0 3px rgba(251,146,60,.1);}
+.fi.focus-f:focus{border-color:var(--accent-f);box-shadow:0 0 0 3px rgba(139,92,246,.1);}
 
 .submit-btn{display:block;width:100%;margin-top:28px;padding:18px 0;border-radius:16px;
-font-size:17px;font-weight:800;color:rgba(0,0,0,.4);border:none;cursor:pointer;
+font-size:17px;font-weight:800;color:rgba(255,255,255,.4);border:none;cursor:pointer;
 -webkit-appearance:none;letter-spacing:.3px;
 transition:background .25s,color .25s,box-shadow .2s,transform .18s cubic-bezier(.34,1.56,.64,1);}
 .submit-btn:hover{transform:scale(1.02);}
 .submit-btn:active{transform:scale(.97);}
-.submit-btn.s{background:rgba(61,255,160,.25);}
-.submit-btn.d{background:rgba(255,159,90,.25);}
-.submit-btn.f{background:rgba(155,127,255,.25);}
-.submit-btn.s.ready{background:var(–accent-s);color:#0A1F12;box-shadow:0 8px 24px rgba(61,255,160,.35);}
-.submit-btn.d.ready{background:var(–accent-d);color:#2A1600;box-shadow:0 8px 24px rgba(255,159,90,.35);}
-.submit-btn.f.ready{background:var(–accent-f);color:#fff;box-shadow:0 8px 24px rgba(155,127,255,.35);}
+.submit-btn.s{background:rgba(52,211,153,.25);}
+.submit-btn.d{background:rgba(251,146,60,.25);}
+.submit-btn.f{background:rgba(139,92,246,.25);}
+.submit-btn.s.ready{background:var(--accent-s);color:#FFFFFF;box-shadow:0 8px 24px rgba(52,211,153,.25);}
+.submit-btn.d.ready{background:var(--accent-d);color:#FFFFFF;box-shadow:0 8px 24px rgba(251,146,60,.25);}
+.submit-btn.f.ready{background:var(--accent-f);color:#FFFFFF;box-shadow:0 8px 24px rgba(139,92,246,.25);}
 
 /* ══════════════════════════════
 CONFIRM DIALOG
 ══════════════════════════════ */
-.confirm-mask{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1999;
+.confirm-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1999;
 display:none;align-items:center;justify-content:center;padding:32px;
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 .confirm-mask.show{display:flex;}
-.confirm-box{background:var(–bg2);border:1px solid var(–border);border-radius:24px;
-padding:32px 24px 24px;width:100%;max-width:320px;text-align:center;}
+.confirm-box{background:var(--bg-card);border:1px solid var(--border);border-radius:24px;
+padding:32px 24px 24px;width:100%;max-width:320px;text-align:center;box-shadow:var(--shadow-strong);}
 .confirm-icon{font-size:40px;margin-bottom:12px;}
 .confirm-title{font-size:18px;font-weight:800;margin-bottom:6px;}
-.confirm-desc{font-size:14px;color:var(–sub);margin-bottom:24px;}
+.confirm-desc{font-size:14px;color:var(--text-sub);margin-bottom:24px;}
 .confirm-btns{display:flex;gap:10px;}
 .confirm-btn{flex:1;padding:14px 0;border-radius:14px;font-size:15px;font-weight:700;
 border:none;cursor:pointer;-webkit-appearance:none;
 transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
 .confirm-btn:hover{transform:scale(1.04);filter:brightness(1.08);}
 .confirm-btn:active{transform:scale(.95);}
-.confirm-btn.cancel{background:var(–bg3);color:var(–sub);}
-.confirm-btn.danger{background:#FF5050;color:#fff;}
+.confirm-btn.cancel{background:var(--bg-input);color:var(--text-sub);}
+.confirm-btn.danger{background:#EF4444;color:#fff;}
 
 /* ══════════════════════════════
 DIVIDER
 ══════════════════════════════ */
 .spacer{height:24px;}
 </style>
-
 </head>
 <body>
 
 <!-- ══ 首页 ══ -->
-
 <div class="page active" id="page-home">
   <div class="header">
     <div>
       <div class="header-meta" id="currentDate"></div>
-      <div class="header-title">小金库</div>
+      <div class="header-title">小金库 v4</div>
     </div>
     <div class="header-btn" onclick="showToast('小金库 · 你的资产管家')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polyline points="3,17 8,11 13,14 21,5" stroke="#F0F0F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="17,5 21,5 21,9" stroke="#F0F0F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="3" y1="21" x2="21" y2="21" stroke="rgba(240,240,245,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+        <polyline points="3,17 8,11 13,14 21,5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="17,5 21,5 21,9" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="3" y1="21" x2="21" y2="21" stroke="rgba(26,26,26,0.3)" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
 
   <div class="hero">
     <div class="hero-label">TOTAL ASSETS</div>
-    <div class="hero-amount" id="totalAsset">¥0</div>
+    <div class="hero-amount" id="totalAsset">¥0.00</div>
     <div class="hero-grid">
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalSaving">¥0</div>
+        <div class="hero-stat-val" id="totalSaving">¥0.00</div>
         <div class="hero-stat-label">活期</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalDeposit">¥0</div>
+        <div class="hero-stat-val" id="totalDeposit">¥0.00</div>
         <div class="hero-stat-label">定期</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalFinance">¥0</div>
+        <div class="hero-stat-val" id="totalFinance">¥0.00</div>
         <div class="hero-stat-label">理财</div>
       </div>
     </div>
   </div>
 
   <div id="expireArea"></div>
-
   <div class="section-hd">
     <div class="section-title">收益概览</div>
   </div>
@@ -313,7 +315,6 @@ DIVIDER
 </div>
 
 <!-- ══ 活期 ══ -->
-
 <div class="page" id="page-saving">
   <div class="header">
     <div>
@@ -327,7 +328,6 @@ DIVIDER
 </div>
 
 <!-- ══ 定期 ══ -->
-
 <div class="page" id="page-deposit">
   <div class="header">
     <div>
@@ -341,7 +341,6 @@ DIVIDER
 </div>
 
 <!-- ══ 理财 ══ -->
-
 <div class="page" id="page-finance">
   <div class="header">
     <div>
@@ -355,7 +354,6 @@ DIVIDER
 </div>
 
 <!-- ══ Tab Bar ══ -->
-
 <div class="tabbar">
   <div class="tab active" data-page="home">
     <div class="tab-icon">⬡</div>
@@ -380,7 +378,6 @@ DIVIDER
 </div>
 
 <!-- ══ 表单 Sheet ══ -->
-
 <div class="sheet-mask" id="modal">
   <div class="sheet" id="sheetContent">
     <div class="sheet-handle"></div>
@@ -389,7 +386,6 @@ DIVIDER
       <button class="sheet-close" onclick="closeModal()">✕</button>
     </div>
 
-```
 <div class="ftab-group">
   <div class="ftab" data-type="saving">🌱 活期</div>
   <div class="ftab" data-type="deposit">💰 定期</div>
@@ -446,13 +442,11 @@ DIVIDER
     </select></div>
   <button class="submit-btn f" onclick="submitForm()">保存</button>
 </div>
-```
 
   </div>
 </div>
 
 <!-- ══ 确认删除 ══ -->
-
 <div class="confirm-mask" id="confirmMask">
   <div class="confirm-box">
     <div class="confirm-icon">⚠️</div>
@@ -712,9 +706,9 @@ function showToast(msg) {
     t = document.createElement('div'); t.id = '_toast';
     Object.assign(t.style, {
       position:'fixed', bottom:'100px', left:'50%', transform:'translateX(-50%) translateY(10px)',
-      background:'rgba(240,240,245,.12)', backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)',
+      background:'rgba(26,26,26,.9)', backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)',
       border:'1px solid rgba(255,255,255,.1)',
-      color:'#F0F0F5', padding:'10px 20px', borderRadius:'50px',
+      color:'#FFFFFF', padding:'10px 20px', borderRadius:'50px',
       fontSize:'13px', fontWeight:'600', zIndex:'9999',
       whiteSpace:'nowrap', transition:'opacity .25s,transform .25s', pointerEvents:'none',
       opacity:'0'
@@ -751,7 +745,6 @@ function remain(end) {
 function renderAll() { renderHome(); renderSaving(); renderDeposit(); renderFinance(); }
 
 function renderHome() {
-  // 汇总
   let ts=0, td=0, tf=0, profit=0;
   savingList.forEach(i => { ts += i.balance; profit += i.dailyInterest; });
   depositList.forEach(i => { td += i.principal; profit += i.interest; });
@@ -763,7 +756,6 @@ function renderHome() {
   document.getElementById('totalDeposit').innerText = fmt(td);
   document.getElementById('totalFinance').innerText = fmt(tf);
 
-  // 到期提醒
   const expiring = depositList.filter(i => { const r=remain(i.end); return r>=0 && r<=30; });
   const ea = document.getElementById('expireArea');
   if (expiring.length) {
@@ -783,26 +775,25 @@ function renderHome() {
     </div>`;
   } else { ea.innerHTML = ''; }
 
-  // 收益概览卡片
   const ov = document.getElementById('homeOverview');
-  const profitColor = profit >= 0 ? 'var(--accent-s)' : '#FF5050';
+  const profitColor = profit >= 0 ? 'var(--accent-s)' : '#EF4444';
   ov.innerHTML = `
-    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:default;">
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:default;background:#1A1A1A;color:#FFFFFF;">
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">总收益</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">总收益</div>
         <div style="font-size:22px;font-weight:800;color:${profitColor}">${profit>=0?'+':''}${fmtFull(profit)}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
-        <div style="font-size:22px;font-weight:800;color:#3DFFA0">+${fmtFull(savingList.reduce((a,i)=>a+i.dailyInterest,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
+        <div style="font-size:22px;font-weight:800;color:#34D399">+${fmtFull(savingList.reduce((a,i)=>a+i.dailyInterest,0))}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">定期利息</div>
-        <div style="font-size:18px;font-weight:700;color:#FF9F5A">+${fmtFull(depositList.reduce((a,i)=>a+i.interest,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">定期利息</div>
+        <div style="font-size:18px;font-weight:700;color:#FB923C">+${fmtFull(depositList.reduce((a,i)=>a+i.interest,0))}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
-        <div style="font-size:18px;font-weight:700;color:#9B7FFF">${financeList.reduce((a,i)=>a+i.profit,0)>=0?'+':''}${fmtFull(financeList.reduce((a,i)=>a+i.profit,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
+        <div style="font-size:18px;font-weight:700;color:#8B5CF6">${financeList.reduce((a,i)=>a+i.profit,0)>=0?'+':''}${fmtFull(financeList.reduce((a,i)=>a+i.profit,0))}</div>
       </div>
     </div>`;
 }
@@ -819,7 +810,7 @@ function renderSaving() {
     <div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
-        <div class="card-amount" style="color:#3DFFA0">${fmtFull(i.balance)}</div>
+        <div class="card-amount" style="color:#34D399">${fmtFull(i.balance)}</div>
       </div>
       <div class="card-tags">
         <span class="tag accent-s">${esc(i.type)}</span>
@@ -849,7 +840,7 @@ function renderDeposit() {
     return `<div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
-        <div class="card-amount" style="color:#FF9F5A">${fmtFull(i.principal+i.interest)}</div>
+        <div class="card-amount" style="color:#FB923C">${fmtFull(i.principal+i.interest)}</div>
       </div>
       <div class="card-tags">
         <span class="tag ${statusClass}">${statusText}</span>
@@ -857,7 +848,7 @@ function renderDeposit() {
         <span class="tag">${+i.term} 个月</span>
         <span class="tag">利息 +${fmtFull(i.interest)}</span>
       </div>
-      <div style="font-size:12px;color:rgba(240,240,245,.45);margin-bottom:14px;">
+      <div style="font-size:12px;color:var(--text-sub);margin-bottom:14px;">
         ${esc(i.start)} → ${esc(i.end)}
       </div>
       <div class="card-actions">
@@ -879,7 +870,7 @@ function renderFinance() {
   c.innerHTML = `<div class="card-list">${financeList.map(i => {
     const rate = i.principal > 0 ? ((i.profit/i.principal)*100).toFixed(2) : '0.00';
     const isPos = i.profit >= 0;
-    const profitColor = isPos ? 'var(--accent-s)' : '#FF5050';
+    const profitColor = isPos ? 'var(--accent-s)' : '#EF4444';
     return `<div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
@@ -889,7 +880,7 @@ function renderFinance() {
         <span class="tag accent-f">${esc(i.type)}</span>
         <span class="tag">本金 ${fmtFull(i.principal)}</span>
         <span class="tag">现值 ${fmtFull(i.currentValue)}</span>
-        <span class="tag" style="color:${profitColor};background:${isPos?'rgba(61,255,160,.1)':'rgba(255,80,80,.1)'}">${isPos?'+':''}${rate}%</span>
+        <span class="tag" style="color:${profitColor};background:${isPos?'rgba(52,211,153,.1)':'rgba(239,68,68,.1)'}">${isPos?'+':''}${rate}%</span>
       </div>
       <div class="card-actions">
         <button class="act-btn edit-f" onclick="openModal('finance','${i.id}')">编辑</button>
@@ -899,6 +890,5 @@ function renderFinance() {
   }).join('')}</div>`;
 }
 </script>
-
 </body>
 </html>
