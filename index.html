@@ -170,7 +170,10 @@ margin:14px auto 0;}
 .sheet-close{width:32px;height:32px;border-radius:10px;background:var(--bg-input);
 border:none;color:var(--text-sub);font-size:18px;cursor:pointer;
 display:flex;align-items:center;justify-content:center;
-transition:transform .18s,background .15s;}
+transition:transform .18s,background .15s;
+-webkit-user-select:none;
+user-select:none;
+}
 .sheet-close:hover{background:var(--bg);transform:scale(1.1);}
 .sheet-close:active{transform:scale(.9);}
 
@@ -178,7 +181,10 @@ transition:transform .18s,background .15s;}
 .ftab-group::-webkit-scrollbar{display:none;}
 .ftab{padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;
 border:1.5px solid var(--border);color:var(--text-sub);white-space:nowrap;cursor:pointer;
-transition:all .2s;background:transparent;}
+transition:all .2s;background:transparent;
+-webkit-user-select:none;
+user-select:none;
+}
 .ftab:hover{border-color:var(--border-strong);color:var(--text);}
 .ftab:active{transform:scale(.95);}
 .ftab.active-s{background:rgba(52,211,153,.15);border-color:var(--accent-s);color:var(--accent-s);}
@@ -203,7 +209,10 @@ transition:border-color .2s,box-shadow .2s;}
 .submit-btn{display:block;width:100%;margin-top:28px;padding:18px 0;border-radius:16px;
 font-size:17px;font-weight:800;color:rgba(255,255,255,.4);border:none;cursor:pointer;
 -webkit-appearance:none;letter-spacing:.3px;
-transition:background .25s,color .25s,box-shadow .2s,transform .18s cubic-bezier(.34,1.56,.64,1);}
+transition:background .25s,color .25s,box-shadow .2s,transform .18s cubic-bezier(.34,1.56,.64,1);
+-webkit-user-select:none;
+user-select:none;
+}
 .submit-btn:hover{transform:scale(1.02);}
 .submit-btn:active{transform:scale(.97);}
 .submit-btn.s{background:rgba(52,211,153,.25);}
@@ -225,7 +234,10 @@ padding:32px 24px 24px;width:100%;max-width:320px;text-align:center;box-shadow:v
 .confirm-btns{display:flex;gap:10px;}
 .confirm-btn{flex:1;padding:14px 0;border-radius:14px;font-size:15px;font-weight:700;
 border:none;cursor:pointer;-webkit-appearance:none;
-transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
+transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;
+-webkit-user-select:none;
+user-select:none;
+}
 .confirm-btn:hover{transform:scale(1.04);filter:brightness(1.08);}
 .confirm-btn:active{transform:scale(.95);}
 .confirm-btn.cancel{background:var(--bg-input);color:var(--text-sub);}
@@ -516,6 +528,14 @@ function switchFormType(type) {
   document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
   document.getElementById(type + 'Panel').classList.add('active');
   document.getElementById('formType').value = type;
+  checkCurrentFormReady();
+}
+
+function checkCurrentFormReady() {
+  const typ = document.getElementById('formType').value;
+  if(typ === 'saving') checkSavingReady();
+  else if(typ === 'deposit') checkDepositReady();
+  else if(typ === 'finance') checkFinanceReady();
 }
 
 function bindSheetClose() {
@@ -528,7 +548,9 @@ function bindSheetClose() {
     if (e.changedTouches[0].clientY - startY > 80) closeModal();
   }, {passive:true});
 }
-function closeModal() { document.getElementById('modal').classList.remove('show'); }
+function closeModal() { 
+  document.getElementById('modal').classList.remove('show'); 
+}
 
 function openModal(type, id) {
   if (!['deposit','finance','saving'].includes(type)) return;
@@ -581,25 +603,34 @@ function openModal(type, id) {
     }
   }
   document.getElementById('modal').classList.add('show');
-  checkSavingReady(); checkDepositReady(); checkFinanceReady();
+  checkCurrentFormReady();
 }
 
 function checkSavingReady() {
-  const ok = document.getElementById('savingName').value.trim() &&
-             document.getElementById('savingBalance').value;
-  document.querySelector('#savingPanel .submit-btn').classList.toggle('ready', !!ok);
+  const name = document.getElementById('savingName').value.trim();
+  const balance = document.getElementById('savingBalance').value;
+  const ok = name && balance;
+  const btn = document.querySelector('#savingPanel .submit-btn');
+  btn.classList.toggle('ready', !!ok);
+  btn.onclick = submitForm;
 }
 function checkDepositReady() {
-  const ok = document.getElementById('depositName').value.trim() &&
-             document.getElementById('depositAmount').value &&
-             document.getElementById('depositStartDate').value;
-  document.querySelector('#depositPanel .submit-btn').classList.toggle('ready', !!ok);
+  const name = document.getElementById('depositName').value.trim();
+  const amount = document.getElementById('depositAmount').value;
+  const start = document.getElementById('depositStartDate').value;
+  const ok = name && amount && start;
+  const btn = document.querySelector('#depositPanel .submit-btn');
+  btn.classList.toggle('ready', !!ok);
+  btn.onclick = submitForm;
 }
 function checkFinanceReady() {
-  const ok = document.getElementById('financeName').value.trim() &&
-             document.getElementById('financeAmount').value &&
-             document.getElementById('financeCurrentValue').value;
-  document.querySelector('#financePanel .submit-btn').classList.toggle('ready', !!ok);
+  const name = document.getElementById('financeName').value.trim();
+  const amount = document.getElementById('financeAmount').value;
+  const current = document.getElementById('financeCurrentValue').value;
+  const ok = name && amount && current;
+  const btn = document.querySelector('#financePanel .submit-btn');
+  btn.classList.toggle('ready', !!ok);
+  btn.onclick = submitForm;
 }
 function bindSaveReady() {
   ['savingName','savingBalance'].forEach(id =>
