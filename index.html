@@ -121,7 +121,6 @@ transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;box-shadow:
 .empty-cta.d{background:var(--accent-d);color:#FFFFFF;box-shadow:0 6px 20px rgba(251,146,60,.25);}
 .empty-cta.f{background:var(--accent-f);color:#FFFFFF;box-shadow:0 6px 20px rgba(139,92,246,.25);}
 
-/* 到期提醒条 */
 .expire-strip{margin:0 16px 16px;background:rgba(255,184,28,.08);border:1px solid rgba(255,184,28,.2);
 border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);}
 .expire-strip-title{font-size:11px;font-weight:700;color:#F59E0B;letter-spacing:1px;
@@ -252,7 +251,6 @@ transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
     </div>
   </div>
 
-  <!-- 到期提醒区域 -->
   <div id="expireReminder"></div>
 
   <div class="hero">
@@ -260,12 +258,12 @@ transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
     <div class="hero-amount" id="totalAsset">¥0.00</div>
     <div class="hero-grid">
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalPrincipal">¥0.00</div>
-        <div class="hero-stat-label">总资产（本金）</div>
+        <div class="hero-stat-val" id="totalDepositInterest">¥0.00</div>
+        <div class="hero-stat-label">定期到期总收益</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalEarned">¥0.00</div>
-        <div class="hero-stat-label">至今总收益</div>
+        <div class="hero-stat-val" id="totalFinanceProfit">¥0.00</div>
+        <div class="hero-stat-label">理财收益</div>
       </div>
       <div class="hero-stat">
         <div class="hero-stat-val" id="totalMature">¥0.00</div>
@@ -429,74 +427,48 @@ window.onload = () => {
   bindSheetClose();
   bindSaveReady();
   renderAll();
-  // 开启到期提醒检查
   startExpireCheck();
   document.getElementById('depositStartDate').valueAsDate = new Date();
 };
 
-// 到期提醒核心逻辑
 function startExpireCheck() {
   checkExpireItems();
-  setInterval(checkExpireItems, 3600000); // 每小时检查一次
+  setInterval(checkExpireItems, 3600000);
 }
 
-// 检查即将到期的定期
 function checkExpireItems() {
   const now = new Date();
   const expireSoon = depositList.filter(item => {
-    const end = new Date(item.end);
-    const days = (end - now) / (1000 * 60 * 60 * 24);
-    return days >= 0 && days <= 7; // 7天内到期
+    const days = (new Date(item.end) - now) / (1000*60*60*24);
+    return days >=0 && days <=7;
   });
-
   renderExpireReminder(expireSoon);
-  if (expireSoon.length > 0) {
-    showDesktopNotify(expireSoon);
-  }
+  if(expireSoon.length>0) showDesktopNotify(expireSoon);
 }
 
-// 渲染首页顶部提醒条
 function renderExpireReminder(list) {
   const el = document.getElementById('expireReminder');
-  if (!list || list.length === 0) {
-    el.innerHTML = '';
-    return;
-  }
-  el.innerHTML = `
-  <div class="expire-strip">
+  if(!list||list.length===0){el.innerHTML='';return;}
+  el.innerHTML=`<div class="expire-strip">
     <div class="expire-strip-title">⏰ 定期即将到期</div>
-    ${list.map(item => {
-      const end = new Date(item.end);
-      const days = Math.ceil((end - new Date()) / (1000*60*60*24));
-      return `
-      <div class="expire-item">
-        <div>
-          <div class="expire-name">${esc(item.name)}</div>
-          <div class="expire-meta">到期日 ${item.end}</div>
-        </div>
-        <div class="expire-val">
-          <div class="expire-amt">${fmtFull(item.principal + item.interest)}</div>
-          <div class="expire-days">${days === 0 ? '今天到期' : days + '天后到期'}</div>
-        </div>
-      </div>`;
-    }).join('')}
-  </div>`;
+    ${list.map(item=>{
+      const days=Math.ceil((new Date(item.end)-new Date())/(1000*60*60*24));
+      return`<div class="expire-item">
+        <div><div class="expire-name">${esc(item.name)}</div><div class="expire-meta">到期日 ${item.end}</div></div>
+        <div class="expire-val"><div class="expire-amt">${fmtFull(item.principal+item.interest)}</div>
+        <div class="expire-days">${days===0?'今天到期':days+'天后到期'}</div></div>
+      </div>`}).join('')}</div>`;
 }
 
-// 桌面通知
-function showDesktopNotify(list) {
-  if (!("Notification" in window)) return;
-  if (Notification.permission === "granted") {
-    new Notification("小金库 · 定期到期提醒", {
-      body: `你有 ${list.length} 笔定期即将到期，请及时处理`,
-      icon: ""
-    });
-  } else if (Notification.permission !== "denied") {
+function showDesktopNotify(list){
+  if(!("Notification"in window))return;
+  if(Notification.permission==="granted"){
+    new Notification("小金库 · 定期到期提醒",{body:`你有 ${list.length} 笔定期即将到期`});
+  }else if(Notification.permission!=="denied"){
     Notification.requestPermission();
   }
 }
 
-// 其他原有函数保留...
 function initDate() {
   const w = ['日','一','二','三','四','五','六'], d = new Date();
   document.getElementById('currentDate').innerText =
@@ -764,52 +736,42 @@ function getDepositEarned(item) {
   return +((item.interest * daysPassed / totalDays) || 0).toFixed(2);
 }
 
-function renderAll() {
-  renderHome();
-  renderSaving();
-  renderDeposit();
-  renderFinance();
-  checkExpireItems();
-}
+function renderAll() { renderHome(); renderSaving(); renderDeposit(); renderFinance(); checkExpireItems(); }
 
 function renderHome() {
-  const totalSavingPrincipal = savingList.reduce((a,b)=>a+b.balance, 0);
+  const totalSaving = savingList.reduce((a,b)=>a+b.balance, 0);
   const totalDepositPrincipal = depositList.reduce((a,b)=>a+b.principal, 0);
   const totalFinancePrincipal = financeList.reduce((a,b)=>a+b.principal, 0);
-  const totalPrincipal = totalSavingPrincipal + totalDepositPrincipal + totalFinancePrincipal;
+  const totalPrincipal = totalSaving + totalDepositPrincipal + totalFinancePrincipal;
 
-  const savingEarned = savingList.reduce((a,b)=>a+b.dailyInterest, 0);
-  const financeEarned = financeList.reduce((a,b)=>a+b.profit, 0);
-  const depositEarned = depositList.reduce((a,item)=>a+getDepositEarned(item), 0);
-  const totalEarned = savingEarned + financeEarned + depositEarned;
+  const totalDepositInterest = depositList.reduce((a,b)=>a+b.interest, 0);
+  const totalFinanceProfit = financeList.reduce((a,b)=>a+b.profit, 0);
+  const totalMature = totalPrincipal + totalDepositInterest + totalFinanceProfit;
 
-  const depositMatureInterest = depositList.reduce((a,b)=>a+b.interest, 0);
-  const totalMature = totalPrincipal + savingEarned + financeEarned + depositMatureInterest;
-
-  document.getElementById('totalAsset').innerText = fmtFull(totalPrincipal + totalEarned);
-  document.getElementById('totalPrincipal').innerText = fmtFull(totalPrincipal);
-  document.getElementById('totalEarned').innerText = fmtFull(totalEarned);
+  document.getElementById('totalAsset').innerText = fmtFull(totalPrincipal + totalFinanceProfit);
+  document.getElementById('totalDepositInterest').innerText = fmtFull(totalDepositInterest);
+  document.getElementById('totalFinanceProfit').innerText = fmtFull(totalFinanceProfit);
   document.getElementById('totalMature').innerText = fmtFull(totalMature);
 
   const ov = document.getElementById('homeOverview');
-  const profitColor = totalEarned >= 0 ? 'var(--accent-s)' : '#EF4444';
+  const profitColor = totalFinanceProfit >=0 ? 'var(--accent-s)' : '#EF4444';
   ov.innerHTML = `
     <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:default;background:#1A1A1A;color:#FFFFFF;">
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">至今总收益</div>
-        <div style="font-size:22px;font-weight:800;color:${profitColor}">${totalEarned>=0?'+':''}${fmtFull(totalEarned)}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">理财收益</div>
+        <div style="font-size:22px;font-weight:800;color:${profitColor}">${totalFinanceProfit>=0?'+':''}${fmtFull(totalFinanceProfit)}</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
-        <div style="font-size:22px;font-weight:800;color:#34D399">+${fmtFull(savingEarned)}</div>
+        <div style="font-size:22px;font-weight:800;color:#34D399">+${fmtFull(savingList.reduce((a,b)=>a+b.dailyInterest,0))}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">定期已赚</div>
-        <div style="font-size:18px;font-weight:700;color:#FB923C">+${fmtFull(depositEarned)}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">定期到期利息</div>
+        <div style="font-size:18px;font-weight:700;color:#FB923C">+${fmtFull(totalDepositInterest)}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
-        <div style="font-size:18px;font-weight:700;color:#8B5CF6">${financeEarned>=0?'+':''}${fmtFull(financeEarned)}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">总资产</div>
+        <div style="font-size:18px;font-weight:700;color:#fff">${fmtFull(totalPrincipal)}</div>
       </div>
     </div>`;
 }
@@ -853,7 +815,6 @@ function renderDeposit() {
     const r = remain(i.end);
     const statusClass = r < 0 ? 'over' : r <= 30 ? 'warn' : 'accent-d';
     const statusText = r < 0 ? '已到期' : r === 0 ? '今天到期' : `剩 ${r} 天`;
-    const earned = getDepositEarned(i);
     return `<div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
@@ -863,7 +824,7 @@ function renderDeposit() {
         <span class="tag ${statusClass}">${statusText}</span>
         <span class="tag">年化 ${+i.rate}%</span>
         <span class="tag">${+i.term} 个月</span>
-        <span class="tag">已赚 ${fmtFull(earned)}</span>
+        <span class="tag">利息 +${fmtFull(i.interest)}</span>
       </div>
       <div style="font-size:12px;color:var(--text-sub);margin-bottom:14px;">
         ${esc(i.start)} → ${esc(i.end)}
