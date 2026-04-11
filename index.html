@@ -6,22 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="小金库">
-<title>小金库 v4</title>
+<title>小金库</title>
 <style>
 :root {
-  /* 浅白主题核心色 */
-  --bg: #F8F9FA;          /* 页面背景：极浅灰 */
-  --bg-card: #FFFFFF;     /* 卡片背景：纯白 */
-  --bg-input: #F8F9FA;    /* 输入框背景 */
-  --bg-tab: #FFFFFF;     /* 底部栏背景 */
+  --bg: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --bg-input: #F8F9FA;
+  --bg-tab: #FFFFFF;
   --border: rgba(0,0,0,.08);
   --border-strong: rgba(0,0,0,.12);
-  --text: #1A1A1A;        /* 主文字：深灰黑 */
-  --text-sub: #6E7681;    /* 次要文字：中灰 */
+  --text: #1A1A1A;
+  --text-sub: #6E7681;
   --text-placeholder: #ADB5BD;
-  --accent-s: #34D399;   /* 活期 绿（更柔和） */
-  --accent-d: #FB923C;   /* 定期 橙（更柔和） */
-  --accent-f: #8B5CF6;   /* 理财 紫（更柔和） */
+  --accent-s: #34D399;
+  --accent-d: #FB923C;
+  --accent-f: #8B5CF6;
   --accent-home: #1A1A1A;
   --safe-top: env(safe-area-inset-top);
   --safe-bot: env(safe-area-inset-bottom);
@@ -35,12 +34,8 @@ body{background:var(--bg);color:var(--text);min-height:100vh;
   padding-top:var(--safe-top);padding-bottom:calc(80px + var(--safe-bot));
   overflow-x:hidden;}
 
-/* ── PAGE SWITCH ── */
 .page{display:none}.page.active{display:block}
 
-/* ══════════════════════════════
-HEADER
-══════════════════════════════ */
 .header{padding:28px 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;}
 .header-meta{font-size:13px;color:var(--text-sub);margin-bottom:4px;letter-spacing:.5px;}
 .header-title{font-size:28px;font-weight:800;letter-spacing:-.5px;}
@@ -50,9 +45,6 @@ font-size:20px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);}
 .header-btn:hover{background:var(--bg);transform:scale(1.08);}
 .header-btn:active{transform:scale(.94);}
 
-/* ══════════════════════════════
-HERO CARD (首页总资产)
-══════════════════════════════ */
 .hero{margin:0 16px 20px;
 background:linear-gradient(135deg,#F1F5F9 0%,#E2E8F0 100%);
 border:1px solid var(--border);
@@ -70,9 +62,6 @@ border-radius:50%;background:rgba(52,211,153,.06);}
 .hero-stat-val{font-size:15px;font-weight:700;margin-bottom:3px;color:var(--text);}
 .hero-stat-label{font-size:11px;color:var(--text-sub);font-weight:600;}
 
-/* ══════════════════════════════
-SECTION HEADER
-══════════════════════════════ */
 .section-hd{display:flex;justify-content:space-between;align-items:center;
 padding:8px 24px 14px;}
 .section-title{font-size:13px;font-weight:700;color:var(--text-sub);letter-spacing:1px;text-transform:uppercase;}
@@ -89,9 +78,6 @@ transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,filter .2s;
 .add-fab.f{background:var(--accent-f);color:#FFFFFF;box-shadow:0 6px 20px rgba(139,92,246,.25);}
 .add-fab.f:hover{box-shadow:0 10px 28px rgba(139,92,246,.35);}
 
-/* ══════════════════════════════
-CARDS
-══════════════════════════════ */
 .card-list{padding:0 16px;display:flex;flex-direction:column;gap:12px;}
 .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);
 padding:20px;cursor:default;box-shadow:var(--shadow);
@@ -123,9 +109,6 @@ transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
 .act-btn.edit-f{background:rgba(139,92,246,.15);color:var(--accent-f);}
 .act-btn.del{background:rgba(239,68,68,.12);color:#EF4444;}
 
-/* ══════════════════════════════
-EMPTY STATE
-══════════════════════════════ */
 .empty{text-align:center;padding:60px 24px;}
 .empty-icon{font-size:56px;margin-bottom:14px;opacity:.6;}
 .empty-text{font-size:15px;color:var(--text-sub);margin-bottom:20px;}
@@ -138,10 +121,8 @@ transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;box-shadow:
 .empty-cta.d{background:var(--accent-d);color:#FFFFFF;box-shadow:0 6px 20px rgba(251,146,60,.25);}
 .empty-cta.f{background:var(--accent-f);color:#FFFFFF;box-shadow:0 6px 20px rgba(139,92,246,.25);}
 
-/* ══════════════════════════════
-EXPIRE STRIP (首页到期提醒)
-══════════════════════════════ */
-.expire-strip{margin:0 16px 8px;background:rgba(255,184,28,.08);border:1px solid rgba(255,184,28,.2);
+/* 到期提醒条 */
+.expire-strip{margin:0 16px 16px;background:rgba(255,184,28,.08);border:1px solid rgba(255,184,28,.2);
 border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);}
 .expire-strip-title{font-size:11px;font-weight:700;color:#F59E0B;letter-spacing:1px;
 text-transform:uppercase;margin-bottom:12px;}
@@ -154,9 +135,6 @@ border-top:1px solid rgba(255,184,28,.1);}
 .expire-amt{font-size:15px;font-weight:700;}
 .expire-days{font-size:12px;color:#F59E0B;margin-top:2px;font-weight:600;}
 
-/* ══════════════════════════════
-TAB BAR
-══════════════════════════════ */
 .tabbar{position:fixed;bottom:0;left:0;right:0;
 background:var(--bg-tab);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 border-top:1px solid var(--border);
@@ -173,14 +151,10 @@ opacity:0;transition:opacity .2s,width .2s;}
 .tab.active .tab-dot{opacity:1;width:16px;}
 .tab-label{font-size:10px;font-weight:700;letter-spacing:.5px;}
 
-/* 活期/定期/理财 tab accent */
 .tab[data-page="saving"].active{color:var(--accent-s);}
 .tab[data-page="deposit"].active{color:var(--accent-d);}
 .tab[data-page="finance"].active{color:var(--accent-f);}
 
-/* ══════════════════════════════
-MODAL SHEET
-══════════════════════════════ */
 .sheet-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999;
 display:none;align-items:flex-end;
 backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
@@ -201,7 +175,6 @@ transition:transform .18s,background .15s;}
 .sheet-close:hover{background:var(--bg);transform:scale(1.1);}
 .sheet-close:active{transform:scale(.9);}
 
-/* ── form tab pills ── */
 .ftab-group{display:flex;gap:8px;padding:0 24px 20px;overflow-x:auto;scrollbar-width:none;}
 .ftab-group::-webkit-scrollbar{display:none;}
 .ftab{padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;
@@ -213,7 +186,6 @@ transition:all .2s;background:transparent;}
 .ftab.active-d{background:rgba(251,146,60,.15);border-color:var(--accent-d);color:var(--accent-d);}
 .ftab.active-f{background:rgba(139,92,246,.15);border-color:var(--accent-f);color:var(--accent-f);}
 
-/* ── form fields ── */
 .form-panel{display:none;padding:0 24px;}
 .form-panel.active{display:block;}
 .fg{margin-bottom:18px;}
@@ -242,9 +214,6 @@ transition:background .25s,color .25s,box-shadow .2s,transform .18s cubic-bezier
 .submit-btn.d.ready{background:var(--accent-d);color:#FFFFFF;box-shadow:0 8px 24px rgba(251,146,60,.25);}
 .submit-btn.f.ready{background:var(--accent-f);color:#FFFFFF;box-shadow:0 8px 24px rgba(139,92,246,.25);}
 
-/* ══════════════════════════════
-CONFIRM DIALOG
-══════════════════════════════ */
 .confirm-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1999;
 display:none;align-items:center;justify-content:center;padding:32px;
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
@@ -263,20 +232,16 @@ transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .15s;}
 .confirm-btn.cancel{background:var(--bg-input);color:var(--text-sub);}
 .confirm-btn.danger{background:#EF4444;color:#fff;}
 
-/* ══════════════════════════════
-DIVIDER
-══════════════════════════════ */
 .spacer{height:24px;}
 </style>
 </head>
 <body>
 
-<!-- ══ 首页 ══ -->
 <div class="page active" id="page-home">
   <div class="header">
     <div>
       <div class="header-meta" id="currentDate"></div>
-      <div class="header-title">小金库 v4</div>
+      <div class="header-title">小金库</div>
     </div>
     <div class="header-btn" onclick="showToast('小金库 · 你的资产管家')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -287,26 +252,28 @@ DIVIDER
     </div>
   </div>
 
+  <!-- 到期提醒区域 -->
+  <div id="expireReminder"></div>
+
   <div class="hero">
     <div class="hero-label">TOTAL ASSETS</div>
     <div class="hero-amount" id="totalAsset">¥0.00</div>
     <div class="hero-grid">
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalSaving">¥0.00</div>
-        <div class="hero-stat-label">活期</div>
+        <div class="hero-stat-val" id="totalPrincipal">¥0.00</div>
+        <div class="hero-stat-label">总资产（本金）</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalDeposit">¥0.00</div>
-        <div class="hero-stat-label">定期</div>
+        <div class="hero-stat-val" id="totalEarned">¥0.00</div>
+        <div class="hero-stat-label">至今总收益</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-val" id="totalFinance">¥0.00</div>
-        <div class="hero-stat-label">理财</div>
+        <div class="hero-stat-val" id="totalMature">¥0.00</div>
+        <div class="hero-stat-label">到期后总额</div>
       </div>
     </div>
   </div>
 
-  <div id="expireArea"></div>
   <div class="section-hd">
     <div class="section-title">收益概览</div>
   </div>
@@ -314,7 +281,6 @@ DIVIDER
   <div class="spacer"></div>
 </div>
 
-<!-- ══ 活期 ══ -->
 <div class="page" id="page-saving">
   <div class="header">
     <div>
@@ -327,7 +293,6 @@ DIVIDER
   <div class="spacer"></div>
 </div>
 
-<!-- ══ 定期 ══ -->
 <div class="page" id="page-deposit">
   <div class="header">
     <div>
@@ -340,7 +305,6 @@ DIVIDER
   <div class="spacer"></div>
 </div>
 
-<!-- ══ 理财 ══ -->
 <div class="page" id="page-finance">
   <div class="header">
     <div>
@@ -353,7 +317,6 @@ DIVIDER
   <div class="spacer"></div>
 </div>
 
-<!-- ══ Tab Bar ══ -->
 <div class="tabbar">
   <div class="tab active" data-page="home">
     <div class="tab-icon">⬡</div>
@@ -377,7 +340,6 @@ DIVIDER
   </div>
 </div>
 
-<!-- ══ 表单 Sheet ══ -->
 <div class="sheet-mask" id="modal">
   <div class="sheet" id="sheetContent">
     <div class="sheet-handle"></div>
@@ -395,7 +357,6 @@ DIVIDER
 <input type="hidden" id="formType" value="deposit">
 <input type="hidden" id="editId">
 
-<!-- 活期表单 -->
 <div class="form-panel" id="savingPanel">
   <div class="fg"><label>账户名称</label>
     <input class="fi focus-s" id="savingName" type="text" placeholder="微信零钱 / 余额宝…"></div>
@@ -413,7 +374,6 @@ DIVIDER
   <button class="submit-btn s" onclick="submitForm()">保存</button>
 </div>
 
-<!-- 定期表单 -->
 <div class="form-panel" id="depositPanel">
   <div class="fg"><label>名称</label>
     <input class="fi focus-d" id="depositName" type="text" placeholder="工行定期 / 大额存单…"></div>
@@ -428,7 +388,6 @@ DIVIDER
   <button class="submit-btn d" onclick="submitForm()">保存</button>
 </div>
 
-<!-- 理财表单 -->
 <div class="form-panel" id="financePanel">
   <div class="fg"><label>名称</label>
     <input class="fi focus-f" id="financeName" type="text" placeholder="易方达 / 华夏…"></div>
@@ -446,7 +405,6 @@ DIVIDER
   </div>
 </div>
 
-<!-- ══ 确认删除 ══ -->
 <div class="confirm-mask" id="confirmMask">
   <div class="confirm-box">
     <div class="confirm-icon">⚠️</div>
@@ -460,7 +418,6 @@ DIVIDER
 </div>
 
 <script>
-/* ══ DATA ══ */
 let depositList = [], financeList = [], savingList = [];
 let _pendingDelete = null;
 
@@ -472,9 +429,74 @@ window.onload = () => {
   bindSheetClose();
   bindSaveReady();
   renderAll();
+  // 开启到期提醒检查
+  startExpireCheck();
   document.getElementById('depositStartDate').valueAsDate = new Date();
 };
 
+// 到期提醒核心逻辑
+function startExpireCheck() {
+  checkExpireItems();
+  setInterval(checkExpireItems, 3600000); // 每小时检查一次
+}
+
+// 检查即将到期的定期
+function checkExpireItems() {
+  const now = new Date();
+  const expireSoon = depositList.filter(item => {
+    const end = new Date(item.end);
+    const days = (end - now) / (1000 * 60 * 60 * 24);
+    return days >= 0 && days <= 7; // 7天内到期
+  });
+
+  renderExpireReminder(expireSoon);
+  if (expireSoon.length > 0) {
+    showDesktopNotify(expireSoon);
+  }
+}
+
+// 渲染首页顶部提醒条
+function renderExpireReminder(list) {
+  const el = document.getElementById('expireReminder');
+  if (!list || list.length === 0) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `
+  <div class="expire-strip">
+    <div class="expire-strip-title">⏰ 定期即将到期</div>
+    ${list.map(item => {
+      const end = new Date(item.end);
+      const days = Math.ceil((end - new Date()) / (1000*60*60*24));
+      return `
+      <div class="expire-item">
+        <div>
+          <div class="expire-name">${esc(item.name)}</div>
+          <div class="expire-meta">到期日 ${item.end}</div>
+        </div>
+        <div class="expire-val">
+          <div class="expire-amt">${fmtFull(item.principal + item.interest)}</div>
+          <div class="expire-days">${days === 0 ? '今天到期' : days + '天后到期'}</div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// 桌面通知
+function showDesktopNotify(list) {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "granted") {
+    new Notification("小金库 · 定期到期提醒", {
+      body: `你有 ${list.length} 笔定期即将到期，请及时处理`,
+      icon: ""
+    });
+  } else if (Notification.permission !== "denied") {
+    Notification.requestPermission();
+  }
+}
+
+// 其他原有函数保留...
 function initDate() {
   const w = ['日','一','二','三','四','五','六'], d = new Date();
   document.getElementById('currentDate').innerText =
@@ -496,7 +518,6 @@ function save() {
   } catch(e) { showToast('⚠️ 存储失败：请关闭无痕模式'); }
 }
 
-/* ══ TAB ══ */
 function bindTab() {
   document.querySelectorAll('.tab').forEach(tab => {
     tab.onclick = () => {
@@ -508,7 +529,6 @@ function bindTab() {
   });
 }
 
-/* ══ FORM TAB ══ */
 function bindFormTab() {
   document.querySelectorAll('.ftab').forEach(t => {
     t.onclick = () => switchFormType(t.dataset.type);
@@ -526,7 +546,6 @@ function switchFormType(type) {
   document.getElementById('formType').value = type;
 }
 
-/* ══ SHEET CLOSE ══ */
 function bindSheetClose() {
   const mask = document.getElementById('modal');
   const sheet = document.getElementById('sheetContent');
@@ -539,7 +558,6 @@ function bindSheetClose() {
 }
 function closeModal() { document.getElementById('modal').classList.remove('show'); }
 
-/* ══ OPEN MODAL ══ */
 function openModal(type, id) {
   if (!['deposit','finance','saving'].includes(type)) return;
   document.getElementById('editId').value = '';
@@ -594,7 +612,6 @@ function openModal(type, id) {
   checkSavingReady(); checkDepositReady(); checkFinanceReady();
 }
 
-/* ══ SAVE READY ══ */
 function checkSavingReady() {
   const ok = document.getElementById('savingName').value.trim() &&
              document.getElementById('savingBalance').value;
@@ -623,7 +640,6 @@ function bindSaveReady() {
     document.getElementById(id).addEventListener('input', checkFinanceReady));
 }
 
-/* ══ SUBMIT ══ */
 function submitForm() {
   const typ = document.getElementById('formType').value;
   const editId = document.getElementById('editId').value;
@@ -673,7 +689,6 @@ function upsert(list, item, editId) {
   } else { list.unshift(item); }
 }
 
-/* ══ DELETE ══ */
 function deleteItem(type, id) {
   if (!['deposit','finance','saving'].includes(type)) return;
   const list = type==='deposit' ? depositList : type==='finance' ? financeList : savingList;
@@ -699,7 +714,6 @@ document.getElementById('confirmMask').onclick = e => {
   if (e.target === document.getElementById('confirmMask')) closeConfirm();
 };
 
-/* ══ TOAST ══ */
 function showToast(msg) {
   let t = document.getElementById('_toast');
   if (!t) {
@@ -723,7 +737,6 @@ function showToast(msg) {
   }, 1800);
 }
 
-/* ══ UTILS ══ */
 function esc(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -741,59 +754,62 @@ function remain(end) {
   return Math.ceil((d - now) / 86400000);
 }
 
-/* ══ RENDER ══ */
-function renderAll() { renderHome(); renderSaving(); renderDeposit(); renderFinance(); }
+function getDepositEarned(item) {
+  const now = new Date();
+  const start = new Date(item.start);
+  const end = new Date(item.end);
+  if (now >= end) return item.interest;
+  const daysPassed = (now - start) / 86400000;
+  const totalDays = (end - start) / 86400000;
+  return +((item.interest * daysPassed / totalDays) || 0).toFixed(2);
+}
+
+function renderAll() {
+  renderHome();
+  renderSaving();
+  renderDeposit();
+  renderFinance();
+  checkExpireItems();
+}
 
 function renderHome() {
-  let ts=0, td=0, tf=0, profit=0;
-  savingList.forEach(i => { ts += i.balance; profit += i.dailyInterest; });
-  depositList.forEach(i => { td += i.principal; profit += i.interest; });
-  financeList.forEach(i => { tf += i.principal; profit += i.profit; });
-  const total = ts + td + tf;
+  const totalSavingPrincipal = savingList.reduce((a,b)=>a+b.balance, 0);
+  const totalDepositPrincipal = depositList.reduce((a,b)=>a+b.principal, 0);
+  const totalFinancePrincipal = financeList.reduce((a,b)=>a+b.principal, 0);
+  const totalPrincipal = totalSavingPrincipal + totalDepositPrincipal + totalFinancePrincipal;
 
-  document.getElementById('totalAsset').innerText = fmtFull(total + profit);
-  document.getElementById('totalSaving').innerText = fmt(ts);
-  document.getElementById('totalDeposit').innerText = fmt(td);
-  document.getElementById('totalFinance').innerText = fmt(tf);
+  const savingEarned = savingList.reduce((a,b)=>a+b.dailyInterest, 0);
+  const financeEarned = financeList.reduce((a,b)=>a+b.profit, 0);
+  const depositEarned = depositList.reduce((a,item)=>a+getDepositEarned(item), 0);
+  const totalEarned = savingEarned + financeEarned + depositEarned;
 
-  const expiring = depositList.filter(i => { const r=remain(i.end); return r>=0 && r<=30; });
-  const ea = document.getElementById('expireArea');
-  if (expiring.length) {
-    ea.innerHTML = `<div class="expire-strip" style="margin-bottom:16px;">
-      <div class="expire-strip-title">⏰ 即将到期</div>
-      ${expiring.map(i => {
-        const r = remain(i.end);
-        return `<div class="expire-item">
-          <div><div class="expire-name">${esc(i.name)}</div>
-            <div class="expire-meta">${esc(i.end)} · ${+i.rate}%</div></div>
-          <div class="expire-val">
-            <div class="expire-amt">${fmt(i.principal+i.interest)}</div>
-            <div class="expire-days">${r===0?'今天到期':r+'天后'}</div>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>`;
-  } else { ea.innerHTML = ''; }
+  const depositMatureInterest = depositList.reduce((a,b)=>a+b.interest, 0);
+  const totalMature = totalPrincipal + savingEarned + financeEarned + depositMatureInterest;
+
+  document.getElementById('totalAsset').innerText = fmtFull(totalPrincipal + totalEarned);
+  document.getElementById('totalPrincipal').innerText = fmtFull(totalPrincipal);
+  document.getElementById('totalEarned').innerText = fmtFull(totalEarned);
+  document.getElementById('totalMature').innerText = fmtFull(totalMature);
 
   const ov = document.getElementById('homeOverview');
-  const profitColor = profit >= 0 ? 'var(--accent-s)' : '#EF4444';
+  const profitColor = totalEarned >= 0 ? 'var(--accent-s)' : '#EF4444';
   ov.innerHTML = `
     <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:default;background:#1A1A1A;color:#FFFFFF;">
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">总收益</div>
-        <div style="font-size:22px;font-weight:800;color:${profitColor}">${profit>=0?'+':''}${fmtFull(profit)}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">至今总收益</div>
+        <div style="font-size:22px;font-weight:800;color:${profitColor}">${totalEarned>=0?'+':''}${fmtFull(totalEarned)}</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
-        <div style="font-size:22px;font-weight:800;color:#34D399">+${fmtFull(savingList.reduce((a,i)=>a+i.dailyInterest,0))}</div>
+        <div style="font-size:22px;font-weight:800;color:#34D399">+${fmtFull(savingEarned)}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">定期利息</div>
-        <div style="font-size:18px;font-weight:700;color:#FB923C">+${fmtFull(depositList.reduce((a,i)=>a+i.interest,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">定期已赚</div>
+        <div style="font-size:18px;font-weight:700;color:#FB923C">+${fmtFull(depositEarned)}</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
-        <div style="font-size:18px;font-weight:700;color:#8B5CF6">${financeList.reduce((a,i)=>a+i.profit,0)>=0?'+':''}${fmtFull(financeList.reduce((a,i)=>a+i.profit,0))}</div>
+        <div style="font-size:18px;font-weight:700;color:#8B5CF6">${financeEarned>=0?'+':''}${fmtFull(financeEarned)}</div>
       </div>
     </div>`;
 }
@@ -837,6 +853,7 @@ function renderDeposit() {
     const r = remain(i.end);
     const statusClass = r < 0 ? 'over' : r <= 30 ? 'warn' : 'accent-d';
     const statusText = r < 0 ? '已到期' : r === 0 ? '今天到期' : `剩 ${r} 天`;
+    const earned = getDepositEarned(i);
     return `<div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
@@ -846,7 +863,7 @@ function renderDeposit() {
         <span class="tag ${statusClass}">${statusText}</span>
         <span class="tag">年化 ${+i.rate}%</span>
         <span class="tag">${+i.term} 个月</span>
-        <span class="tag">利息 +${fmtFull(i.interest)}</span>
+        <span class="tag">已赚 ${fmtFull(earned)}</span>
       </div>
       <div style="font-size:12px;color:var(--text-sub);margin-bottom:14px;">
         ${esc(i.start)} → ${esc(i.end)}
