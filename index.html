@@ -322,3 +322,515 @@
         .save-btn {
             width: calc(100% - 32px);
             margin: 30px 16px 0;
+            padding: 20px 0;
+            border-radius: 20px;
+            font-size: 19px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            background: var(--primary);
+            box-shadow: 0 8px 20px rgba(255,154,170,0.3);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .save-btn.purple {
+            background: var(--secondary);
+            box-shadow: 0 8px 20px rgba(167,217,232,0.3);
+        }
+        .page-container { display: none; }
+        .page-container.active { display: block; }
+    </style>
+</head>
+<body>
+<div class="page-header">
+    <div class="header-left">
+        <div class="header-icon">🐷</div>
+        <div class="header-title-group">
+            <div class="title">小金库</div>
+            <div class="date" id="currentDate"></div>
+        </div>
+    </div>
+    <div class="header-setting">✨</div>
+</div>
+
+<div class="page-container active" id="page-home">
+    <div class="asset-card">
+        <div class="label">总资产（本金+收益）</div>
+        <div class="total-amount" id="totalAsset">¥ 0.00</div>
+        <div class="asset-grid">
+            <div>
+                <div class="num" id="totalPrincipal">¥ 0.00</div>
+                <div class="text">总本金</div>
+            </div>
+            <div>
+                <div class="num" id="totalProfit">¥ 0.00</div>
+                <div class="text">总收益</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-header">
+        <h2 class="content-title">快到期啦</h2>
+    </div>
+    <div id="expireList">
+        <div class="empty-state">
+            <div class="empty-icon">🌸</div>
+            <div class="empty-text">暂时没有快到期的存款</div>
+        </div>
+    </div>
+</div>
+
+<div class="page-container" id="page-deposit">
+    <div class="content-header">
+        <h1 class="content-title">定期存款</h1>
+        <button class="add-btn" onclick="openModal('deposit')">＋新增</button>
+    </div>
+    <div id="depositList">
+        <div class="empty-state">
+            <div class="empty-icon">🏦</div>
+            <div class="empty-text">还没有存款哦</div>
+            <a href="javascript:openModal('deposit')" class="empty-link">去存一笔</a>
+        </div>
+    </div>
+</div>
+
+<div class="page-container" id="page-finance">
+    <div class="content-header">
+        <h1 class="content-title">理财投资</h1>
+        <button class="add-btn purple" onclick="openModal('finance')">＋新增</button>
+    </div>
+    <div id="financeList">
+        <div class="empty-state">
+            <div class="empty-icon">🐳</div>
+            <div class="empty-text">还没有理财产品</div>
+            <a href="javascript:openModal('finance')" class="empty-link purple">去买一个</a>
+        </div>
+    </div>
+</div>
+
+<div class="tab-bar">
+    <div class="tab-item active" data-page="home"><div class="tab-icon">🏠</div><div class="tab-text">首页</div></div>
+    <div class="tab-item" data-page="deposit"><div class="tab-icon">💰</div><div class="tab-text">存款</div></div>
+    <div class="tab-item" data-page="finance"><div class="tab-icon">📈</div><div class="tab-text">理财</div></div>
+</div>
+
+<div class="modal-mask" id="modal">
+    <div class="modal-content">
+        <div class="modal-drag-bar"></div>
+        <div class="modal-close" onclick="closeModal()">✕</div>
+        <h2 class="modal-title" id="modalTitle">新增小金库</h2>
+        <div class="form-tab-group">
+            <div class="form-tab active" data-type="deposit">定期存款</div>
+            <div class="form-tab" data-type="finance">理财产品</div>
+        </div>
+        <form id="dataForm">
+            <input type="hidden" id="formType" value="deposit">
+            <input type="hidden" id="editId">
+            <div class="form-panel active" id="depositPanel">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">名称</label>
+                        <input type="text" class="form-input" id="depositName" placeholder="比如：工行定期" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">金额（元）</label>
+                        <input type="number" class="form-input" id="depositAmount" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">年利率（%）</label>
+                        <input type="number" class="form-input" id="depositRate" value="2.5" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">开始日期</label>
+                        <input type="date" class="form-input" id="depositStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">期限（月）</label>
+                        <input type="number" class="form-input" id="depositTerm" value="12" min="1" required>
+                    </div>
+                </div>
+                <button type="button" class="save-btn" onclick="submitForm()">保存</button>
+            </div>
+            <div class="form-panel" id="financePanel">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">名称</label>
+                        <input type="text" class="form-input" id="financeName" placeholder="比如：易方达" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">投入金额</label>
+                        <input type="number" class="form-input" id="financeAmount" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">当前价值</label>
+                        <input type="number" class="form-input" id="financeCurrentValue" value="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">类型</label>
+                        <select class="form-select" id="financeType" required>
+                            <option value="基金">基金</option>
+                            <option value="股票">股票</option>
+                            <option value="债券">债券</option>
+                            <option value="保险理财">保险理财</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="save-btn purple" onclick="submitForm()">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    'use strict';
+
+    let depositList = [];
+    let financeList = [];
+    const STORAGE_DEPOSIT = 'xiaojinku_deposit';
+    const STORAGE_FINANCE = 'xiaojinku_finance';
+
+    // DOM 缓存
+    let modalElement, dataForm, modalTitle, depositPanel, financePanel;
+
+    window.onload = () => {
+        initDOMCache();
+        initDate();
+        loadData();
+        bindTabEvent();
+        bindFormTabEvent();
+        renderAllPages();
+        document.getElementById('depositStartDate').valueAsDate = new Date();
+
+        // === 关键修复：把 modal 点击关闭事件移到 onload 内（原来放在外面会导致脚本报错）===
+        modalElement.addEventListener('click', e => {
+            if (e.target === modalElement) closeModal();
+        });
+    };
+
+    function initDOMCache() {
+        modalElement = document.getElementById('modal');
+        dataForm = document.getElementById('dataForm');
+        modalTitle = document.getElementById('modalTitle');
+        depositPanel = document.getElementById('depositPanel');
+        financePanel = document.getElementById('financePanel');
+    }
+
+    function initDate() {
+        const weekArr = ['日', '一', '二', '三', '四', '五', '六'];
+        const now = new Date();
+        document.getElementById('currentDate').textContent = 
+            `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 星期${weekArr[now.getDay()]}`;
+    }
+
+    function loadData() {
+        const depData = localStorage.getItem(STORAGE_DEPOSIT);
+        const finData = localStorage.getItem(STORAGE_FINANCE);
+        if (depData) depositList = JSON.parse(depData);
+        if (finData) financeList = JSON.parse(finData);
+    }
+
+    function saveData() {
+        localStorage.setItem(STORAGE_DEPOSIT, JSON.stringify(depositList));
+        localStorage.setItem(STORAGE_FINANCE, JSON.stringify(financeList));
+    }
+
+    function bindTabEvent() {
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab-item').forEach(i => i.classList.remove('active'));
+                tab.classList.add('active');
+                const pageId = tab.dataset.page;
+                document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+                document.getElementById(`page-${pageId}`).classList.add('active');
+            });
+        });
+    }
+
+    function bindFormTabEvent() {
+        const tabs = document.querySelectorAll('.form-tab');
+        const saveBtns = document.querySelectorAll('.save-btn');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const editIdVal = document.getElementById('editId').value;
+                const targetType = tab.dataset.type;
+                const currentType = document.getElementById('formType').value;
+
+                if (editIdVal && targetType !== currentType) {
+                    alert('编辑模式下无法切换类型');
+                    return;
+                }
+
+                tabs.forEach(t => t.classList.remove('active', 'purple'));
+                tab.classList.add('active');
+                if (targetType === 'finance') tab.classList.add('purple');
+
+                document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById(`${targetType}Panel`).classList.add('active');
+
+                document.getElementById('formType').value = targetType;
+
+                saveBtns.forEach(btn => {
+                    btn.className = targetType === 'deposit' ? 'save-btn' : 'save-btn purple';
+                });
+
+                initFormDefaults();
+            });
+        });
+    }
+
+    function initFormDefaults() {
+        const type = document.getElementById('formType').value;
+        const isEdit = !!document.getElementById('editId').value;
+        if (type === 'deposit' && !isEdit) {
+            const dateEl = document.getElementById('depositStartDate');
+            if (!dateEl.value) dateEl.valueAsDate = new Date();
+        }
+    }
+
+    function openModal(type, editId = null) {
+        dataForm.reset();
+
+        document.getElementById('formType').value = type;
+        document.getElementById('editId').value = editId || '';
+
+        const tabs = document.querySelectorAll('.form-tab');
+        tabs.forEach(t => {
+            t.classList.remove('active', 'purple');
+            if (t.dataset.type === type) {
+                t.classList.add('active');
+                if (type === 'finance') t.classList.add('purple');
+            }
+        });
+
+        document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`${type}Panel`).classList.add('active');
+
+        if (editId) {
+            modalTitle.textContent = '编辑小金库';
+            const list = type === 'deposit' ? depositList : financeList;
+            const item = list.find(i => i.id === editId);
+            if (item) {
+                if (type === 'deposit') {
+                    document.getElementById('depositName').value = item.name || '';
+                    document.getElementById('depositAmount').value = item.principal || 0;
+                    document.getElementById('depositRate').value = item.rate || 2.5;
+                    document.getElementById('depositStartDate').value = item.start || '';
+                    document.getElementById('depositTerm').value = item.term || 12;
+                } else {
+                    document.getElementById('financeName').value = item.name || '';
+                    document.getElementById('financeAmount').value = item.principal || 0;
+                    document.getElementById('financeCurrentValue').value = item.currentValue || 0;
+                    document.getElementById('financeType').value = item.type || '基金';
+                }
+            }
+        } else {
+            modalTitle.textContent = '新增小金库';
+        }
+
+        initFormDefaults();
+
+        modalElement.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalElement.classList.remove('show');
+        document.body.style.overflow = '';
+        dataForm.reset();
+        document.getElementById('editId').value = '';
+    }
+
+    function submitForm() {
+        const type = document.getElementById('formType').value;
+        const editId = document.getElementById('editId').value;
+
+        if (type === 'deposit') {
+            const name = document.getElementById('depositName').value.trim();
+            const principal = parseFloat(document.getElementById('depositAmount').value);
+            const rate = parseFloat(document.getElementById('depositRate').value);
+            const startDate = document.getElementById('depositStartDate').value;
+            const term = parseInt(document.getElementById('depositTerm').value);
+
+            if (!name || isNaN(principal) || principal <= 0 || isNaN(rate) || !startDate || isNaN(term) || term < 1) {
+                alert('请填写完整且正确的信息（金额 > 0，期限 ≥ 1）');
+                return;
+            }
+
+            const endDate = new Date(startDate);
+            endDate.setMonth(endDate.getMonth() + term);
+            const endStr = endDate.toISOString().split('T')[0];
+            const days = (endDate - new Date(startDate)) / 86400000;
+            const interest = parseFloat((principal * rate / 100 * days / 365).toFixed(2));
+
+            const item = { id: editId || Date.now().toString(), name, principal, rate, start: startDate, term, end: endStr, interest };
+
+            if (editId) {
+                const idx = depositList.findIndex(i => i.id === editId);
+                if (idx > -1) depositList[idx] = item;
+            } else {
+                depositList.unshift(item);
+            }
+        } else {
+            const name = document.getElementById('financeName').value.trim();
+            const principal = parseFloat(document.getElementById('financeAmount').value);
+            const currentValue = parseFloat(document.getElementById('financeCurrentValue').value);
+            const typeVal = document.getElementById('financeType').value;
+
+            if (!name || isNaN(principal) || principal <= 0 || isNaN(currentValue)) {
+                alert('请填写完整且正确的信息（金额 > 0）');
+                return;
+            }
+
+            const item = {
+                id: editId || Date.now().toString(),
+                name, principal, currentValue, type: typeVal,
+                profit: parseFloat((currentValue - principal).toFixed(2))
+            };
+
+            if (editId) {
+                const idx = financeList.findIndex(i => i.id === editId);
+                if (idx > -1) financeList[idx] = item;
+            } else {
+                financeList.unshift(item);
+            }
+        }
+
+        saveData();
+        renderAllPages();
+        closeModal();
+    }
+
+    function formatMoney(num) {
+        return '¥ ' + parseFloat(num || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function getRemainDays(endDateStr) {
+        const end = new Date(endDateStr);
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        return Math.ceil((end - now) / 86400000);
+    }
+
+    function deleteItem(type, id) {
+        if (!confirm('确认删除这条记录吗？')) return;
+        const list = type === 'deposit' ? depositList : financeList;
+        const idx = list.findIndex(i => i.id === id);
+        if (idx > -1) {
+            list.splice(idx, 1);
+            saveData();
+            renderAllPages();
+        }
+    }
+
+    function editItem(type, id) {
+        openModal(type, id);
+    }
+
+    function renderAllPages() {
+        renderHomePage();
+        renderDepositPage();
+        renderFinancePage();
+    }
+
+    function renderHomePage() {
+        let totalPrincipal = 0, totalProfit = 0;
+        depositList.forEach(item => { totalPrincipal += item.principal; totalProfit += item.interest; });
+        financeList.forEach(item => { totalPrincipal += item.principal; totalProfit += item.profit; });
+
+        document.getElementById('totalAsset').textContent = formatMoney(totalPrincipal + totalProfit);
+        document.getElementById('totalPrincipal').textContent = formatMoney(totalPrincipal);
+        document.getElementById('totalProfit').textContent = formatMoney(totalProfit);
+
+        const expireList = depositList.filter(item => {
+            const remain = getRemainDays(item.end);
+            return remain >= 0 && remain <= 30;
+        });
+
+        const expireContainer = document.getElementById('expireList');
+        if (expireList.length > 0) {
+            expireContainer.innerHTML = `<div class="list-group">${expireList.map(item => `
+                <div class="item-card">
+                    <div class="item-row">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-amount">${formatMoney(item.principal + item.interest)}</div>
+                    </div>
+                    <div class="item-info">
+                        <span>到期日：${item.end}</span>
+                        <span>剩余${getRemainDays(item.end)}天</span>
+                        <span>年化${item.rate}%</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="action-btn edit-btn" onclick="editItem('deposit', '${item.id}')">✏️ 编辑</button>
+                        <button class="action-btn delete-btn" onclick="deleteItem('deposit', '${item.id}')">🗑️ 删除</button>
+                    </div>
+                </div>`).join('')}</div>`;
+        } else {
+            expireContainer.innerHTML = `<div class="empty-state"><div class="empty-icon">🌸</div><div class="empty-text">暂时没有快到期的存款</div></div>`;
+        }
+    }
+
+    function renderDepositPage() {
+        const container = document.getElementById('depositList');
+        if (depositList.length === 0) {
+            container.innerHTML = `<div class="empty-state"><div class="empty-icon">🏦</div><div class="empty-text">还没有存款哦</div><a href="javascript:openModal('deposit')" class="empty-link">去存一笔</a></div>`;
+            return;
+        }
+        container.innerHTML = `<div class="list-group">${depositList.map(item => {
+            const remainDays = getRemainDays(item.end);
+            return `<div class="item-card">
+                <div class="item-row">
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-amount">${formatMoney(item.principal + item.interest)}</div>
+                </div>
+                <div class="item-info">
+                    <span>本金：${formatMoney(item.principal)}</span>
+                    <span>年化${item.rate}%</span>
+                    <span>期限${item.term}个月</span>
+                </div>
+                <div class="item-info">
+                    <span>起息：${item.start}</span>
+                    <span>到期：${item.end}</span>
+                    <span>${remainDays < 0 ? '已到期' : `剩余${remainDays}天`}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="action-btn edit-btn" onclick="editItem('deposit', '${item.id}')">✏️ 编辑</button>
+                    <button class="action-btn delete-btn" onclick="deleteItem('deposit', '${item.id}')">🗑️ 删除</button>
+                </div>
+            </div>`;
+        }).join('')}</div>`;
+    }
+
+    function renderFinancePage() {
+        const container = document.getElementById('financeList');
+        if (financeList.length === 0) {
+            container.innerHTML = `<div class="empty-state"><div class="empty-icon">🐳</div><div class="empty-text">还没有理财产品</div><a href="javascript:openModal('finance')" class="empty-link purple">去买一个</a></div>`;
+            return;
+        }
+        container.innerHTML = `<div class="list-group">${financeList.map(item => {
+            const profitRate = ((item.profit / item.principal) * 100).toFixed(2);
+            return `<div class="item-card">
+                <div class="item-row">
+                    <div class="item-name">${item.name}（${item.type}）</div>
+                    <div class="item-amount" style="color: ${item.profit >= 0 ? '#F53F3F' : '#00B42A'}">
+                        ${item.profit >= 0 ? '+' : ''}${formatMoney(item.profit)}
+                    </div>
+                </div>
+                <div class="item-info">
+                    <span>本金：${formatMoney(item.principal)}</span>
+                    <span>当前价值：${formatMoney(item.currentValue)}</span>
+                </div>
+                <div class="item-info">
+                    <span>收益率：${profitRate >= 0 ? '+' : ''}${profitRate}%</span>
+                </div>
+                <div class="item-actions">
+                    <button class="action-btn edit-btn" onclick="editItem('finance', '${item.id}')">✏️ 编辑</button>
+                    <button class="action-btn delete-btn" onclick="deleteItem('finance', '${item.id}')">🗑️ 删除</button>
+                </div>
+            </div>`;
+        }).join('')}</div>`;
+    }
+</script>
+</body>
+</html>
