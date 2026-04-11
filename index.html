@@ -48,19 +48,22 @@ font-size:20px;cursor:pointer;transition:all .2s;}
 /* ══════════════════════════════
 HERO CARD (首页总资产)
 ══════════════════════════════ */
-.hero{margin:0 16px 20px;background:var(–text);border-radius:28px;padding:28px;
-color:#0F0F13;position:relative;overflow:hidden;}
-.hero::before{content:’’;position:absolute;top:-40px;right:-40px;width:160px;height:160px;
-border-radius:50%;background:rgba(0,0,0,.06);}
-.hero::after{content:’’;position:absolute;bottom:-60px;right:20px;width:200px;height:200px;
-border-radius:50%;background:rgba(0,0,0,.04);}
-.hero-label{font-size:12px;font-weight:600;opacity:.5;letter-spacing:1px;text-transform:uppercase;}
-.hero-amount{font-size:48px;font-weight:900;letter-spacing:-2px;margin:6px 0 24px;line-height:1;}
+.hero{margin:0 16px 20px;
+background:linear-gradient(135deg,#1C1C28 0%,#23233A 100%);
+border:1px solid rgba(255,255,255,.1);
+border-radius:28px;padding:28px;
+color:#F0F0F5;position:relative;overflow:hidden;}
+.hero::before{content:’’;position:absolute;top:-50px;right:-50px;width:180px;height:180px;
+border-radius:50%;background:rgba(155,127,255,.1);}
+.hero::after{content:’’;position:absolute;bottom:-60px;left:-20px;width:200px;height:200px;
+border-radius:50%;background:rgba(61,255,160,.06);}
+.hero-label{font-size:11px;font-weight:700;color:rgba(240,240,245,.4);letter-spacing:1.5px;text-transform:uppercase;}
+.hero-amount{font-size:48px;font-weight:900;letter-spacing:-2px;margin:8px 0 28px;line-height:1;color:#F0F0F5;}
 .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
-.hero-stat{border-left:1px solid rgba(0,0,0,.1);padding:0 0 0 14px;}
+.hero-stat{border-left:1px solid rgba(255,255,255,.08);padding:0 0 0 14px;}
 .hero-stat:first-child{border-left:none;padding-left:0;}
-.hero-stat-val{font-size:16px;font-weight:700;margin-bottom:2px;}
-.hero-stat-label{font-size:11px;opacity:.5;font-weight:500;}
+.hero-stat-val{font-size:15px;font-weight:700;margin-bottom:3px;color:#F0F0F5;}
+.hero-stat-label{font-size:11px;color:rgba(240,240,245,.4);font-weight:600;}
 
 /* ══════════════════════════════
 SECTION HEADER
@@ -786,20 +789,20 @@ function renderHome() {
   ov.innerHTML = `
     <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:default;">
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.8px;margin-bottom:6px;">总收益</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">总收益</div>
         <div style="font-size:22px;font-weight:800;color:${profitColor}">${profit>=0?'+':''}${fmtFull(profit)}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
-        <div style="font-size:22px;font-weight:800;color:var(--accent-s)">+${fmtFull(savingList.reduce((a,i)=>a+i.dailyInterest,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">活期日息</div>
+        <div style="font-size:22px;font-weight:800;color:#3DFFA0">+${fmtFull(savingList.reduce((a,i)=>a+i.dailyInterest,0))}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.8px;margin-bottom:6px;">定期利息</div>
-        <div style="font-size:18px;font-weight:700;color:var(--accent-d)">+${fmtFull(depositList.reduce((a,i)=>a+i.interest,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">定期利息</div>
+        <div style="font-size:18px;font-weight:700;color:#FF9F5A">+${fmtFull(depositList.reduce((a,i)=>a+i.interest,0))}</div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
-        <div style="font-size:18px;font-weight:700;color:var(--accent-f)">${financeList.reduce((a,i)=>a+i.profit,0)>=0?'+':''}${fmtFull(financeList.reduce((a,i)=>a+i.profit,0))}</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(240,240,245,.45);letter-spacing:.8px;margin-bottom:6px;">理财盈亏</div>
+        <div style="font-size:18px;font-weight:700;color:#9B7FFF">${financeList.reduce((a,i)=>a+i.profit,0)>=0?'+':''}${fmtFull(financeList.reduce((a,i)=>a+i.profit,0))}</div>
       </div>
     </div>`;
 }
@@ -816,7 +819,7 @@ function renderSaving() {
     <div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
-        <div class="card-amount" style="color:var(--accent-s)">${fmtFull(i.balance)}</div>
+        <div class="card-amount" style="color:#3DFFA0">${fmtFull(i.balance)}</div>
       </div>
       <div class="card-tags">
         <span class="tag accent-s">${esc(i.type)}</span>
@@ -846,7 +849,7 @@ function renderDeposit() {
     return `<div class="card">
       <div class="card-top">
         <div class="card-name">${esc(i.name)}</div>
-        <div class="card-amount" style="color:var(--accent-d)">${fmtFull(i.principal+i.interest)}</div>
+        <div class="card-amount" style="color:#FF9F5A">${fmtFull(i.principal+i.interest)}</div>
       </div>
       <div class="card-tags">
         <span class="tag ${statusClass}">${statusText}</span>
@@ -854,7 +857,7 @@ function renderDeposit() {
         <span class="tag">${+i.term} 个月</span>
         <span class="tag">利息 +${fmtFull(i.interest)}</span>
       </div>
-      <div style="font-size:12px;color:var(--sub);margin-bottom:14px;">
+      <div style="font-size:12px;color:rgba(240,240,245,.45);margin-bottom:14px;">
         ${esc(i.start)} → ${esc(i.end)}
       </div>
       <div class="card-actions">
