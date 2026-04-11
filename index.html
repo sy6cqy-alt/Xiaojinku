@@ -510,6 +510,7 @@ function deleteItem(type, id) {
     const item = list.find(i => String(i.id) === String(id));
     const name = item ? item.name : '该条目';
     _pendingDelete = { type, id };
+    // innerText 赋值天然安全，无需转义
     document.getElementById('confirmDesc').innerText = `「${name}」删除后无法恢复`;
     document.getElementById('confirmMask').classList.add('show');
 }
@@ -556,6 +557,15 @@ function showToast(msg) {
 }
 
 /* ── 工具函数 ── */
+// XSS 防护：所有用户输入渲染前必须经过此函数
+function esc(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
 function fmt(m) {
     return '¥ ' + parseFloat(m || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
@@ -586,10 +596,10 @@ function renderHome() {
                 : `<span class="badge badge-ok">📅 ${r}天后到期</span>`;
             return `<div class="item-card">
                 <div class="item-row">
-                    <div class="item-name">${i.name}</div>
+                    <div class="item-name">${esc(i.name)}</div>
                     <div class="item-amount">${fmt(i.principal+i.interest)}</div>
                 </div>
-                <div class="item-info"><span>到期：${i.end}</span><span>年化${i.rate}%</span>${badge}</div>
+                <div class="item-info"><span>到期：${esc(i.end)}</span><span>年化${+i.rate}%</span>${badge}</div>
             </div>`;
         }).join('')}</div>`;
     } else {
@@ -612,11 +622,11 @@ function renderDeposit() {
                 : `<span class="badge badge-ok">剩${r}天</span>`;
         return `<div class="item-card">
             <div class="item-row">
-                <div class="item-name">${i.name}</div>
+                <div class="item-name">${esc(i.name)}</div>
                 <div class="item-amount">${fmt(i.principal+i.interest)}</div>
             </div>
-            <div class="item-info"><span>本金：${fmt(i.principal)}</span><span>年化${i.rate}%</span><span>${i.term}个月</span></div>
-            <div class="item-info"><span>起息：${i.start}</span><span>到期：${i.end}</span>${badge}</div>
+            <div class="item-info"><span>本金：${fmt(i.principal)}</span><span>年化${+i.rate}%</span><span>${+i.term}个月</span></div>
+            <div class="item-info"><span>起息：${esc(i.start)}</span><span>到期：${esc(i.end)}</span>${badge}</div>
             <div class="item-actions">
                 <button class="action-btn edit" onclick="openModal('deposit','${i.id}')">编辑</button>
                 <button class="action-btn del"  onclick="deleteItem('deposit','${i.id}')">删除</button>
@@ -637,7 +647,7 @@ function renderFinance() {
         const isProfit = parseFloat(rate) >= 0; // BUG FIX: 用 parseFloat 而非字符串比较
         return `<div class="item-card">
             <div class="item-row">
-                <div class="item-name">${i.name}（${i.type}）</div>
+                <div class="item-name">${esc(i.name)}（${esc(i.type)}）</div>
                 <div class="item-amount" style="color:${i.profit>=0?'#FF7093':'#68B0A8'}">${i.profit>=0?'+':''}${fmt(i.profit)}</div>
             </div>
             <div class="item-info"><span>本金：${fmt(i.principal)}</span><span>现价：${fmt(i.currentValue)}</span></div>
