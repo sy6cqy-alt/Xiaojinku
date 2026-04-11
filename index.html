@@ -11,7 +11,9 @@
     <style>
         :root {
             --primary: #FF9AAA;
-            --secondary: #A7D9E8;
+            --secondary: #B08AE8;
+            --secondary-deep: #9068D8;
+            --secondary-shadow: rgba(176,138,232,.38);
             --bg-page: #FFF7F9;
             --bg-card: #FFFFFF;
             --text-main: #5A4042;
@@ -38,10 +40,10 @@
     .add-btn {
         background:var(--primary); color:#fff; border-radius:100px;
         padding:12px 22px; border:none; font-size:16px; font-weight:bold;
-        box-shadow:0 6px 12px rgba(255,154,170,.3); cursor:pointer;
+        box-shadow:0 8px 18px rgba(255,110,140,.45); cursor:pointer;
         -webkit-appearance:none;
     }
-    .add-btn.purple { background:var(--secondary); box-shadow:0 6px 12px rgba(167,217,232,.3); }
+    .add-btn.purple { background:var(--secondary-deep); box-shadow:0 8px 18px var(--secondary-shadow); }
 
     /* ── 卡片 ── */
     .list-group { padding:0 16px 16px; display:flex; flex-direction:column; gap:16px; }
@@ -58,6 +60,8 @@
     }
     .action-btn.edit { background:#FFF0F3; color:var(--primary); }
     .action-btn.del  { background:#FFF0F0; color:#FF6B6B; }
+    .action-btn.finance-edit { background:#F3EEFF; color:var(--secondary-deep); }
+    .action-btn.finance-edit:hover { background:#E8DAFF; box-shadow:0 4px 14px var(--secondary-shadow); }
     .action-btn:active { opacity:.7; transform:scale(.97); }
 
     /* ── 徽章 ── */
@@ -71,7 +75,7 @@
     .empty-icon { font-size:72px; margin-bottom:16px; }
     .empty-text { font-size:17px; color:var(--text-sub); margin-bottom:12px; }
     .empty-link { font-size:17px; font-weight:bold; color:var(--primary); cursor:pointer; }
-    .empty-link.purple { color:var(--secondary); }
+    .empty-link.purple { color:var(--secondary-deep); }
 
     /* ── 资产卡片 ── */
     .asset-card {
@@ -102,15 +106,14 @@
     .modal-mask {
         position:fixed; top:0;left:0;right:0;bottom:0;
         background:rgba(0,0,0,.25); z-index:999;
-        display:none; align-items:flex-end;
+        display:none; align-items:flex-end; padding-top:env(safe-area-inset-top);
     }
     .modal-mask.show { display:flex; }
     .modal-content {
         width:100%; background:white; border-radius:28px 28px 0 0;
         padding:20px 0 0;
-        padding-bottom:calc(32px + var(--safe-bottom));
-        max-height:92vh; overflow-y:auto;
-        touch-action:pan-y;
+        padding-bottom:calc(40px + var(--safe-bottom));
+        max-height:88vh; overflow-y:scroll; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
     }
     .modal-drag-bar { width:40px; height:5px; background:#F2D5DC; border-radius:3px; margin:0 auto 20px; }
     .modal-title { font-size:24px; font-weight:bold; padding:0 16px 18px; }
@@ -122,7 +125,7 @@
     .form-tab { padding:11px 0; text-align:center; font-size:16px; font-weight:bold;
         border-radius:12px; color:#B38A91; cursor:pointer; }
     .form-tab.active { background:white; color:var(--primary); }
-    .form-tab.purple.active { color:var(--secondary); }
+    .form-tab.purple.active { color:var(--secondary-deep); }
 
     .form-container { padding:0 16px; }
     .form-group { margin-bottom:18px; }
@@ -137,11 +140,16 @@
     .save-btn {
         display:block; width:calc(100% - 32px); margin:24px 16px 0;
         padding:18px 0; border-radius:20px; font-size:18px; font-weight:bold;
-        color:white; border:none; background:var(--primary);
-        box-shadow:0 8px 20px rgba(255,154,170,.3); cursor:pointer;
+        color:white; border:none; background:#F0728A;
+        box-shadow:0 8px 20px rgba(255,110,140,.35); cursor:pointer;
         -webkit-appearance:none;
+        transition: background .25s, box-shadow .25s, transform .18s cubic-bezier(.34,1.56,.64,1);
     }
-    .save-btn.purple { background:var(--secondary); box-shadow:0 8px 20px rgba(167,217,232,.3); }
+    /* 存款保存按钮就绪态（粉色） */
+    .save-btn:not(.purple).ready { background:var(--primary); box-shadow:0 12px 28px rgba(255,110,140,.5); }
+    /* 理财保存按钮默认暗紫、就绪态深紫 */
+    .save-btn.purple { background:var(--secondary); box-shadow:0 8px 20px var(--secondary-shadow); transition: background .25s, box-shadow .25s, transform .18s cubic-bezier(.34,1.56,.64,1); }
+    .save-btn.purple.ready { background:var(--secondary-deep); box-shadow:0 12px 28px var(--secondary-shadow); }
     .save-btn:active { opacity:.85; transform:scale(.98); }
 
     .page-container { display:none; }
@@ -172,6 +180,144 @@
     .confirm-btn.cancel { background:#F5F5F5; color:#888; }
     .confirm-btn.danger { background:#FF6B6B; color:white; }
     .confirm-btn:active { opacity:.8; }
+
+    /* ════════════════════════════════
+       MICRO-INTERACTIONS
+       所有可点击元素：transition + hover scale + 阴影加深 + active 按压
+    ════════════════════════════════ */
+
+    /* 统一 transition 基础 */
+    .add-btn, .action-btn, .save-btn,
+    .confirm-btn, .form-tab, .tab-item,
+    .item-card, .empty-link, .asset-card {
+        transition: transform .18s cubic-bezier(.34,1.56,.64,1),
+                    box-shadow .18s ease,
+                    opacity .15s ease,
+                    background .15s ease;
+        will-change: transform;
+    }
+
+    /* ── 新增按钮 ── */
+    .add-btn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 10px 22px rgba(255,154,170,.5);
+    }
+    .add-btn.purple:hover {
+        box-shadow: 0 12px 26px var(--secondary-shadow);
+        filter: brightness(1.08);
+    }
+    .add-btn:active {
+        transform: scale(.94);
+        box-shadow: 0 4px 10px rgba(255,154,170,.25);
+    }
+
+    /* ── 编辑 / 删除小按钮 ── */
+    .action-btn:hover {
+        transform: scale(1.08);
+    }
+    .action-btn.edit:hover {
+        background: #FFE0E8;
+        box-shadow: 0 4px 14px rgba(255,154,170,.35);
+    }
+    .action-btn.del:hover {
+        background: #FFE0E0;
+        box-shadow: 0 4px 14px rgba(255,107,107,.3);
+    }
+    .action-btn:active {
+        transform: scale(.93);
+        opacity: .75;
+    }
+
+    /* ── 保存按钮 ── */
+    .save-btn:hover {
+        transform: scale(1.03);
+        box-shadow: 0 14px 30px rgba(255,154,170,.5);
+        filter: brightness(1.05);
+    }
+    .save-btn.purple:hover {
+        box-shadow: 0 14px 30px rgba(167,217,232,.55);
+    }
+    .save-btn:active {
+        transform: scale(.96);
+        box-shadow: 0 4px 12px rgba(255,154,170,.2);
+        filter: brightness(.97);
+    }
+
+    /* ── 确认弹窗按钮 ── */
+    .confirm-btn:hover {
+        transform: scale(1.05);
+    }
+    .confirm-btn.cancel:hover {
+        background: #EBEBEB;
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+    .confirm-btn.danger:hover {
+        box-shadow: 0 6px 18px rgba(255,107,107,.4);
+        filter: brightness(1.06);
+    }
+    .confirm-btn:active {
+        transform: scale(.95);
+        opacity: .8;
+    }
+
+    /* ── 表单 Tab ── */
+    .form-tab:hover:not(.active) {
+        background: rgba(255,255,255,.6);
+        color: var(--primary);
+        transform: scale(1.04);
+    }
+    .form-tab:active {
+        transform: scale(.96);
+    }
+
+    /* ── 底部 Tab ── */
+    .tab-item:hover {
+        color: var(--primary);
+        transform: translateY(-2px) scale(1.08);
+    }
+    .tab-item:active {
+        transform: translateY(0) scale(.94);
+    }
+
+    /* ── 卡片：hover 轻浮 ── */
+    .item-card:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: 0 16px 36px rgba(0,0,0,.1);
+    }
+    .item-card:active {
+        transform: translateY(0) scale(.99);
+        box-shadow: 0 6px 16px rgba(0,0,0,.06);
+    }
+
+    /* ── 资产卡片 ── */
+    .asset-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 18px 40px rgba(255,154,170,.48);
+    }
+    .asset-card:active {
+        transform: scale(.99);
+    }
+
+    /* ── 空状态链接 ── */
+    .empty-link:hover {
+        transform: scale(1.08);
+        display: inline-block;
+        opacity: .85;
+    }
+    .empty-link:active {
+        transform: scale(.95);
+    }
+
+    /* 移动端：禁用 hover 的持久残留（touchend 后立刻清除 hover 状态） */
+    @media (hover: none) {
+        .add-btn:hover, .action-btn:hover, .save-btn:hover,
+        .confirm-btn:hover, .form-tab:hover, .tab-item:hover,
+        .item-card:hover, .asset-card:hover, .empty-link:hover {
+            transform: none;
+            box-shadow: revert;
+            filter: none;
+        }
+    }
 </style>
 ```
 
@@ -333,6 +479,7 @@ window.onload = () => {
     bindTab();
     bindFormTab();
     bindModalClose();
+    bindSaveReady();
     renderAll();
     document.getElementById('depositStartDate').valueAsDate = new Date();
 };
@@ -352,8 +499,13 @@ function loadData() {
     } catch(e) { depositList = []; financeList = []; }
 }
 function save() {
-    localStorage.setItem('xk_dep', JSON.stringify(depositList));
-    localStorage.setItem('xk_fin', JSON.stringify(financeList));
+    // iOS 隐私模式 / 部分 WebView 下 localStorage 会抛异常，必须捕获
+    try {
+        localStorage.setItem('xk_dep', JSON.stringify(depositList));
+        localStorage.setItem('xk_fin', JSON.stringify(financeList));
+    } catch(e) {
+        showToast('⚠️ 存储失败：请关闭无痕模式后重试');
+    }
 }
 
 /* ── Tab 切换 ── */
@@ -400,8 +552,34 @@ function closeModal() {
     document.getElementById('modal').classList.remove('show');
 }
 
+
+/* ── 保存按钮就绪态：所有必填项填完才加深 ── */
+function checkDepositReady() {
+    const ok = document.getElementById('depositName').value.trim() &&
+                document.getElementById('depositAmount').value &&
+                document.getElementById('depositStartDate').value;
+    document.querySelector('#depositPanel .save-btn').classList.toggle('ready', !!ok);
+}
+function checkFinanceReady() {
+    const ok = document.getElementById('financeName').value.trim() &&
+                document.getElementById('financeAmount').value &&
+                document.getElementById('financeCurrentValue').value;
+    document.querySelector('#financePanel .save-btn').classList.toggle('ready', !!ok);
+}
+function bindSaveReady() {
+    ['depositName','depositAmount','depositStartDate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', checkDepositReady);
+        document.getElementById(id).addEventListener('change', checkDepositReady);
+    });
+    ['financeName','financeAmount','financeCurrentValue'].forEach(id => {
+        document.getElementById(id).addEventListener('input', checkFinanceReady);
+    });
+}
+
 /* ── 打开表单弹窗 ── */
 function openModal(type, id) {
+    // 安全：白名单校验 type
+    if (type !== 'deposit' && type !== 'finance') return;
     // 重置
     document.getElementById('editId').value = '';
     document.getElementById('modalTitle').innerText = '新增小金库';
@@ -454,6 +632,9 @@ function openModal(type, id) {
     }
 
     document.getElementById('modal').classList.add('show');
+    // 打开后立即检测一次，编辑模式下已有数据直接亮起保存按钮
+    checkDepositReady();
+    checkFinanceReady();
 }
 
 /* ── 保存 ── */
@@ -506,6 +687,8 @@ function upsert(list, item, editId) {
 
 /* ── 自定义确认删除（解决移动端 WebView 屏蔽 confirm() 的问题） ── */
 function deleteItem(type, id) {
+    // 安全：白名单校验 type，防止非预期值注入
+    if (type !== 'deposit' && type !== 'finance') return;
     const list = type === 'deposit' ? depositList : financeList;
     const item = list.find(i => String(i.id) === String(id));
     const name = item ? item.name : '该条目';
@@ -653,7 +836,7 @@ function renderFinance() {
             <div class="item-info"><span>本金：${fmt(i.principal)}</span><span>现价：${fmt(i.currentValue)}</span></div>
             <div class="item-info"><span>收益率：${isProfit?'+':''}${rate}%</span></div>
             <div class="item-actions">
-                <button class="action-btn edit" onclick="openModal('finance','${i.id}')">编辑</button>
+                <button class="action-btn edit finance-edit" onclick="openModal('finance','${i.id}')">编辑</button>
                 <button class="action-btn del"  onclick="deleteItem('finance','${i.id}')">删除</button>
             </div>
         </div>`;
